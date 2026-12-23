@@ -172,6 +172,10 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
 #examSubjectCheckboxes .exam-topic-choice+span{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 #examSubjectCheckboxes label:has(.exam-topic-choice){min-width:0;max-width:100%}
 </style>
+  <style id="mjs-question-meta-fix">
+    [class*="text-[11px]"]{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+    #examQuestionsContainer > div > div{min-width:0;max-width:100%}
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-800">
 
@@ -12804,7 +12808,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
 
           <!-- Start Exam Button -->
           <div class="pt-2">
-            <button onclick="startCustomExam()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+            <button onclick="mjsStartScopedExam()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-play"></i> পরীক্ষা শুরু করুন
             </button>
           </div>
@@ -12931,7 +12935,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
         <button class="profile-tool-card" onclick="openProfilePanel('upload')"><span class="profile-tool-icon cyan"><i class="fa-solid fa-cloud-arrow-up"></i></span><b>Upload</b><small>Content Management-এর সব কনটেন্ট যোগ ও আপলোড</small></button>
         <button class="profile-tool-card" onclick="openProfilePanel('content')"><span class="profile-tool-icon purple"><i class="fa-solid fa-layer-group"></i></span><b>Content Management</b><small>আপলোড করা ফাইল ও Job Solution গ্রুপ / Topic ডিলেট</small></button>
         <button class="profile-tool-card" onclick="openProfilePanel('bot-report')"><span class="profile-tool-icon" style="background:#ecfdf5;color:#047857"><i class="fa-brands fa-telegram"></i></span><b>Bot Report</b><small>Telegram থেকে পাওয়া Question ID দিয়ে প্রশ্ন খুঁজুন, Edit / Delete করুন</small></button>
-        <a class="profile-tool-card" href="https://github.com/Zakir-21/Job-Sollution" target="_blank" rel="noopener noreferrer"><span class="profile-tool-icon" style="background:#24292f"><i class="fa-brands fa-github"></i></span><b>Update Github</b><small>GitHub-এ ফাইল আপলোড / আপডেট করুন</small></a>
+        <a class="profile-tool-card" href="https://github.com/Zakir-21/Job-Solution-/upload/main" target="_blank" rel="noopener noreferrer"><span class="profile-tool-icon" style="background:#24292f"><i class="fa-brands fa-github"></i></span><b>Update Github</b><small>GitHub-এ ফাইল আপলোড / আপডেট করুন</small></a>
       </div>
       <section id="profilePanel-errors" class="mjs-panel profile-subpanel space-y-4 hidden">
         <div class="flex items-center justify-between gap-2"><h3 class="text-xl font-bold">Error — যুক্ত হয়নি</h3><div class="flex items-center gap-2"><button type="button" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold" onclick="removeAllRejectedQuestions()">Remove all</button><button class="mjs-secondary" onclick="closeProfilePanels()">ফিরে যান</button></div></div>
@@ -14393,9 +14397,9 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
     function renderExamNoteBadge(examNote) {
       if (!examNote || !examNote.trim()) return '';
       return `
-        <span class="inline-flex items-center gap-1 text-[9px] leading-tight font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0 whitespace-nowrap">
+        <span class="inline-flex items-start gap-1 max-w-full text-[9px] leading-tight font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 min-w-0">
           <span class="text-[9px] leading-none">📌</span>
-          <span class="whitespace-nowrap">${escapeHtml(examNote)}</span>
+          <span class="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal">${escapeHtml(examNote)}</span>
         </span>
       `;
     }
@@ -15254,7 +15258,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
                   ${renderExamNoteBadge(q.examNote)}
                 </div>
                 <span class="text-[11px] font-medium text-slate-400">
-                  ${escapeHtml(q.subjectName)} • ${escapeHtml(q.topicName)}
+                  ${escapeHtml(q.subjectName)} • ${escapeHtml(mjsShowTopic(q.topicName))}
                 </span>
                 ${mjsAdminQuestionActions(q)}${window.mjsReportButton(q)}
               </div>
@@ -15336,7 +15340,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
           const icon = correct ? '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto"></i>' : selected ? '<i class="fa-solid fa-circle-xmark text-rose-600 ml-auto"></i>' : '';
           return `<div class="p-3 rounded-xl border flex items-center gap-2.5 text-sm ${style}"><span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${badge}">${bnOptionLabels[optIdx] || toBn(optIdx+1)}</span><span>${escapeHtml(optText)}</span>${icon}</div>`;
         }).join('');
-        return `<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs"><div class="flex items-start justify-between gap-3 mb-3"><div><div class="flex flex-wrap items-center gap-2"><span class="text-[11px] font-semibold text-indigo-600">${escapeHtml(q.subjectName || '')} • ${escapeHtml(q.topicName || '')}</span>${renderExamNoteBadge(q.examNote)}</div><h4 class="text-base font-bold text-slate-900 mt-1">${toBn(idx+1)}. ${escapeHtml(q.question || '')}</h4></div>${statusPill}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">${optionsHtml}</div>${renderDetailedExplanationBox(q)}</article>`;
+        return `<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs"><div class="flex items-start justify-between gap-3 mb-3"><div><div class="flex flex-wrap items-center gap-2"><span class="text-[11px] font-semibold text-indigo-600">${escapeHtml(q.subjectName || '')} • ${escapeHtml(mjsShowTopic(q.topicName || ''))}</span>${renderExamNoteBadge(q.examNote)}</div><h4 class="text-base font-bold text-slate-900 mt-1">${toBn(idx+1)}. ${escapeHtml(q.question || '')}</h4></div>${statusPill}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">${optionsHtml}</div>${renderDetailedExplanationBox(q)}</article>`;
       }).join('');
       list.scrollIntoView({behavior:'smooth',block:'start'});
     }
@@ -15431,7 +15435,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
               <div class="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[11px] font-semibold text-indigo-600">${escapeHtml(q.subjectName)} • ${escapeHtml(q.topicName)}</span>
+                    <span class="text-[11px] font-semibold text-indigo-600">${escapeHtml(q.subjectName)} • ${escapeHtml(mjsShowTopic(q.topicName))}</span>
                     ${renderExamNoteBadge(q.examNote)}
                   </div>
                   <h4 class="text-base font-bold text-slate-900 mt-1">${toBn(idx + 1)}. ${escapeHtml(q.question)}</h4>
@@ -15806,7 +15810,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
     let prepExamState=null;
     function beginPrepExam(){const rawCount=parseInt(document.getElementById('prepCount').value,10);const count=Math.max(1,Math.min(prepSelectedPool.length,Number.isFinite(rawCount)&&rawCount>0?rawCount:prepSelectedPool.length));const mins=parseInt(document.getElementById('prepDuration').value,10)||0;const neg=document.getElementById('prepNegative').checked;startPrepExam(prepSelectedPool,mins,neg,count)}
     function startPrepExam(pool,minutes,negative,count){const qs=shuffleArray(pool).slice(0,count||pool.length);if(!qs.length){showToast('প্রশ্ন পাওয়া যায়নি।','warning');return}if(prepExamState?.timer)clearInterval(prepExamState.timer);prepExamState={questions:qs,answers:{},minutes,remaining:minutes*60,negative:!!negative,timer:null,startedAt:Date.now(),finished:false};renderPrepExamPage();if(minutes>0){prepExamState.timer=setInterval(()=>{if(!prepExamState||prepExamState.finished)return;prepExamState.remaining=Math.max(0,prepExamState.remaining-1);const el=document.getElementById('prepExamTimer');if(el)el.textContent=toBn(`${String(Math.floor(prepExamState.remaining/60)).padStart(2,'0')}:${String(prepExamState.remaining%60).padStart(2,'0')}`);if(prepExamState.remaining<=0){clearInterval(prepExamState.timer);showToast('সময় শেষ! পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।','warning');submitPrepExam(true)}},1000)}window.scrollTo({top:0,behavior:'smooth'})}
-    function renderPrepExamPage(){const title=document.getElementById('featureTitle'),desc=document.getElementById('featureDescription'),host=document.getElementById('featureContent');title.textContent='ইনস্ট্যান্ট প্র্যাকটিস — পরীক্ষা';desc.textContent=`${toBn(prepExamState.questions.length)}টি প্রশ্ন · নেগেটিভ মার্কিং ${prepExamState.negative?'চালু':'বন্ধ'}`;const time=prepExamState.minutes>0?toBn(`${String(Math.floor(prepExamState.remaining/60)).padStart(2,'0')}:${String(prepExamState.remaining%60).padStart(2,'0')}`):'সময় ছাড়া';host.innerHTML=`<div class="sticky top-1 z-40 bg-white/95 backdrop-blur border rounded-2xl p-3 mb-4 flex flex-wrap justify-between items-center gap-3 shadow"><div class="font-bold">উত্তর দিয়েছেন: <span id="prepExamAnswered">০</span> / ${toBn(prepExamState.questions.length)}</div><div class="flex items-center gap-2"><span id="prepExamTimer" class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 font-bold">${time}</span><button onclick="submitPrepExam(false)" class="rounded-xl bg-emerald-700 text-white px-4 py-2.5 font-bold">পরীক্ষা জমা দিন</button></div></div><div class="space-y-4">${prepExamState.questions.map((q,idx)=>`<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><div class="flex flex-wrap justify-between gap-2 mb-3"><span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">প্রশ্ন ${toBn(idx+1)}</span><small class="text-slate-500">${escapeHtml(q.subjectName||'')} · ${escapeHtml(q.topicName||'')}</small></div><h3 class="font-bold text-base sm:text-lg leading-relaxed mb-4">${escapeHtml(q.question||'')}</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${(q.options||[]).map((opt,i)=>`<button type="button" id="prepExamQ${idx}O${i}" onclick="selectPrepExamOption(${idx},${i})" class="w-full text-left p-3.5 rounded-xl border ${prepExamState.answers[idx]===i?'border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold':'border-slate-200 bg-white hover:border-indigo-300'}"><span class="font-bold mr-2">${bnOptionLabels[i]||toBn(i+1)}.</span>${escapeHtml(opt)}</button>`).join('')}</div></article>`).join('')}</div><button onclick="submitPrepExam(false)" class="w-full mt-5 rounded-2xl bg-emerald-700 text-white p-4 font-bold text-lg">পরীক্ষা জমা দিন</button><button onclick="openPrepSettings()" class="w-full mt-3 mjs-secondary">সেটিংসে ফিরে যান</button>`}
+    function renderPrepExamPage(){const title=document.getElementById('featureTitle'),desc=document.getElementById('featureDescription'),host=document.getElementById('featureContent');title.textContent='ইনস্ট্যান্ট প্র্যাকটিস — পরীক্ষা';desc.textContent=`${toBn(prepExamState.questions.length)}টি প্রশ্ন · নেগেটিভ মার্কিং ${prepExamState.negative?'চালু':'বন্ধ'}`;const time=prepExamState.minutes>0?toBn(`${String(Math.floor(prepExamState.remaining/60)).padStart(2,'0')}:${String(prepExamState.remaining%60).padStart(2,'0')}`):'সময় ছাড়া';host.innerHTML=`<div class="sticky top-1 z-40 bg-white/95 backdrop-blur border rounded-2xl p-3 mb-4 flex flex-wrap justify-between items-center gap-3 shadow"><div class="font-bold">উত্তর দিয়েছেন: <span id="prepExamAnswered">০</span> / ${toBn(prepExamState.questions.length)}</div><div class="flex items-center gap-2"><span id="prepExamTimer" class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 font-bold">${time}</span><button onclick="submitPrepExam(false)" class="rounded-xl bg-emerald-700 text-white px-4 py-2.5 font-bold">পরীক্ষা জমা দিন</button></div></div><div class="space-y-4">${prepExamState.questions.map((q,idx)=>`<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><div class="flex flex-wrap justify-between gap-2 mb-3"><span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">প্রশ্ন ${toBn(idx+1)}</span><small class="text-slate-500">${escapeHtml(q.subjectName||'')} · ${escapeHtml(mjsShowTopic(q.topicName||''))}</small></div><h3 class="font-bold text-base sm:text-lg leading-relaxed mb-4">${escapeHtml(q.question||'')}</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${(q.options||[]).map((opt,i)=>`<button type="button" id="prepExamQ${idx}O${i}" onclick="selectPrepExamOption(${idx},${i})" class="w-full text-left p-3.5 rounded-xl border ${prepExamState.answers[idx]===i?'border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold':'border-slate-200 bg-white hover:border-indigo-300'}"><span class="font-bold mr-2">${bnOptionLabels[i]||toBn(i+1)}.</span>${escapeHtml(opt)}</button>`).join('')}</div></article>`).join('')}</div><button onclick="submitPrepExam(false)" class="w-full mt-5 rounded-2xl bg-emerald-700 text-white p-4 font-bold text-lg">পরীক্ষা জমা দিন</button><button onclick="openPrepSettings()" class="w-full mt-3 mjs-secondary">সেটিংসে ফিরে যান</button>`}
     function selectPrepExamOption(qi,oi){if(!prepExamState||prepExamState.finished)return;prepExamState.answers[qi]=oi;const counter=document.getElementById('prepExamAnswered');if(counter)counter.textContent=toBn(Object.keys(prepExamState.answers).length);const q=prepExamState.questions[qi];(q.options||[]).forEach((_,i)=>{const b=document.getElementById(`prepExamQ${qi}O${i}`);if(b)b.className=`w-full text-left p-3.5 rounded-xl border ${i===oi?'border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold':'border-slate-200 bg-white hover:border-indigo-300'}`})}
     function submitPrepExam(auto=false){if(!prepExamState||prepExamState.finished)return;if(!auto&&!confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))return;prepExamState.finished=true;if(prepExamState.timer)clearInterval(prepExamState.timer);const qs=prepExamState.questions,answers=prepExamState.answers;let correct=0,wrong=0,unanswered=0;qs.forEach((q,i)=>{if(answers[i]===undefined)unanswered++;else if(answers[i]===q.answerIndex)correct++;else wrong++});const score=correct-(prepExamState.negative?wrong*0.5:0);renderPrepExamResult({correct,wrong,unanswered,score,total:qs.length})}
     function renderPrepExamResult(result){const host=document.getElementById('featureContent');document.getElementById('featureTitle').textContent='ইনস্ট্যান্ট প্র্যাকটিস — রেজাল্ট';document.getElementById('featureDescription').textContent='পরীক্ষার ফলাফল ও উত্তরপত্র প্রিভিউ';const fmt=n=>toBn(Number.isInteger(n)?String(n):n.toFixed(2));host.innerHTML=`<div class="bg-white rounded-2xl border shadow-sm overflow-hidden mb-5"><div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-center p-6"><div class="text-sm opacity-90">পরীক্ষার ফলাফল</div><div class="text-4xl font-extrabold my-2">${fmt(result.score)} / ${toBn(result.total)}</div><div class="text-sm opacity-90">${prepExamState.negative?'প্রতি ভুল উত্তরে ০.৫০ নম্বর কাটা হয়েছে':'নেগেটিভ মার্কিং বন্ধ ছিল'}</div></div><div class="grid grid-cols-3 gap-2 p-4 text-center"><div class="rounded-xl bg-emerald-50 p-3"><b class="block text-2xl text-emerald-700">${toBn(result.correct)}</b><small>সঠিক</small></div><div class="rounded-xl bg-rose-50 p-3"><b class="block text-2xl text-rose-700">${toBn(result.wrong)}</b><small>ভুল</small></div><div class="rounded-xl bg-slate-100 p-3"><b class="block text-2xl">${toBn(result.unanswered)}</b><small>উত্তর দেননি</small></div></div></div><div class="flex flex-wrap gap-2 mb-4"><button onclick="renderPrepWizard()" class="rounded-xl bg-indigo-700 text-white px-4 py-3 font-bold">প্রস্তুতিতে ফিরুন</button><button onclick="openPrepSettings()" class="rounded-xl border px-4 py-3 font-bold">আবার পরীক্ষা দিন</button></div><h3 class="font-bold text-lg mb-3">উত্তরপত্র প্রিভিউ</h3><div class="space-y-4">${prepExamState.questions.map((q,i)=>{const chosen=prepExamState.answers[i],ok=chosen===q.answerIndex;return `<article class="bg-white rounded-2xl border p-5"><div class="flex justify-between gap-2 mb-3"><b>প্রশ্ন ${toBn(i+1)}</b><span class="text-xs font-bold ${chosen===undefined?'text-slate-500':ok?'text-emerald-700':'text-rose-700'}">${chosen===undefined?'অনুত্তরিত':ok?'সঠিক':'ভুল'}</span></div><h4 class="font-bold mb-3">${escapeHtml(q.question||'')}</h4><div class="space-y-2">${(q.options||[]).map((o,j)=>{const isAnswer=j===q.answerIndex,isChosen=j===chosen;return `<div class="rounded-xl border p-3 ${isAnswer?'border-emerald-500 bg-emerald-50 text-emerald-900':isChosen?'border-rose-500 bg-rose-50 text-rose-900':'border-slate-200'}">${bnOptionLabels[j]||toBn(j+1)}. ${escapeHtml(o)} ${isAnswer?'✓ সঠিক উত্তর':isChosen?'✕ আপনার উত্তর':''}</div>`}).join('')}</div>${renderDetailedExplanationBox(q)}</article>`}).join('')}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
@@ -16699,6 +16703,43 @@ window.saveProfileInfo=function(){};
   });
 })();
 </script>
+  <script>
+    // Show clean topic name (hide __JOB_GROUP__ internal key)
+    function mjsShowTopic(t) {
+      var s = String(t || '');
+      return s.indexOf('__JOB_GROUP__') === 0 ? mjsDecodeJobTopicMeta(s).topic : s;
+    }
+
+    // When a topic is open, exam is limited to that topic only
+    function mjsStartScopedExam() {
+      var subj = appState.selectedSubject;
+      var topic = appState.selectedTopic;
+      var scoped = !!(subj && topic);
+      if (scoped) {
+        document.querySelectorAll('input[name="examSubject"]').forEach(function (b) {
+          b.checked = (b.value === subj);
+        });
+        document.querySelectorAll('.exam-topic-choice').forEach(function (b) {
+          b.checked = (b.dataset.subject === subj && b.value === topic);
+        });
+        if (window.updateExamAvailablePool) window.updateExamAvailablePool();
+      }
+      var result = window.startCustomExam();
+      // Safety net: keep only questions from the opened topic
+      if (scoped && appState.exam && appState.exam.active && Array.isArray(appState.exam.questions)) {
+        var before = appState.exam.questions.length;
+        appState.exam.questions = appState.exam.questions.filter(function (q) {
+          return q.subjectName === subj && q.topicName === topic;
+        });
+        if (appState.exam.questions.length !== before) {
+          renderExamQuestions();
+          var t = document.getElementById('examTotalCounter');
+          if (t) t.textContent = toBn(appState.exam.questions.length);
+        }
+      }
+      return result;
+    }
+  </script>
 </body></html>
 
 <style id="mjs-profile-panels-popup">
