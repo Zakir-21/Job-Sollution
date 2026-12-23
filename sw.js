@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-job-solution-offline-v1';
+const CACHE_NAME = 'my-job-solution-offline-v2';
 self.addEventListener('install', event => {
   self.skipWaiting();
 });

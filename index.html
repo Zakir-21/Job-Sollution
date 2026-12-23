@@ -8,13 +8,41 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Zem Solution">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <!-- Offline support: service worker registration -->
+  <!-- Installed-app behaviour: no reload, automatic updates -->
+  <style>html,body{overscroll-behavior-y:none}</style>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
-      });
-    }
+    (function () {
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      // Installed app: block reload shortcuts (F5, Ctrl+R, Cmd+R)
+      if (isStandalone) {
+        document.addEventListener('keydown', function (e) {
+          var k = (e.key || '').toLowerCase();
+          if (k === 'f5' || ((e.ctrlKey || e.metaKey) && k === 'r')) e.preventDefault();
+        }, true);
+      }
+
+      if ('serviceWorker' in navigator) {
+        // Apply a new version automatically (only when replacing an existing one, not on first install)
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!hadController || reloading) return;
+          reloading = true;
+          window.location.reload();
+        });
+
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+            function checkForUpdate() { reg.update().catch(function () {}); }
+            setInterval(checkForUpdate, 30 * 60 * 1000);
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState === 'visible') checkForUpdate();
+            });
+          }).catch(function () {});
+        });
+      }
+    })();
   </script>
   <title>My Job Solution</title>
   <!-- Tailwind CSS -->
@@ -12903,7 +12931,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
         <button class="profile-tool-card" onclick="openProfilePanel('upload')"><span class="profile-tool-icon cyan"><i class="fa-solid fa-cloud-arrow-up"></i></span><b>Upload</b><small>Content Management-এর সব কনটেন্ট যোগ ও আপলোড</small></button>
         <button class="profile-tool-card" onclick="openProfilePanel('content')"><span class="profile-tool-icon purple"><i class="fa-solid fa-layer-group"></i></span><b>Content Management</b><small>আপলোড করা ফাইল ও Job Solution গ্রুপ / Topic ডিলেট</small></button>
         <button class="profile-tool-card" onclick="openProfilePanel('bot-report')"><span class="profile-tool-icon" style="background:#ecfdf5;color:#047857"><i class="fa-brands fa-telegram"></i></span><b>Bot Report</b><small>Telegram থেকে পাওয়া Question ID দিয়ে প্রশ্ন খুঁজুন, Edit / Delete করুন</small></button>
-        <a class="profile-tool-card" href="https://github.com/Zakir-21/Job-Solution-/upload/main" target="_blank" rel="noopener noreferrer"><span class="profile-tool-icon" style="background:#24292f"><i class="fa-brands fa-github"></i></span><b>Update Github</b><small>GitHub-এ ফাইল আপলোড / আপডেট করুন</small></a>
+        <a class="profile-tool-card" href="https://github.com/Zakir-21/Job-Sollution" target="_blank" rel="noopener noreferrer"><span class="profile-tool-icon" style="background:#24292f"><i class="fa-brands fa-github"></i></span><b>Update Github</b><small>GitHub-এ ফাইল আপলোড / আপডেট করুন</small></a>
       </div>
       <section id="profilePanel-errors" class="mjs-panel profile-subpanel space-y-4 hidden">
         <div class="flex items-center justify-between gap-2"><h3 class="text-xl font-bold">Error — যুক্ত হয়নি</h3><div class="flex items-center gap-2"><button type="button" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold" onclick="removeAllRejectedQuestions()">Remove all</button><button class="mjs-secondary" onclick="closeProfilePanels()">ফিরে যান</button></div></div>
