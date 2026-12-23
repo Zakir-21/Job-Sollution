@@ -1,7 +1,9 @@
-const CACHE_NAME = 'my-job-solution-offline-v2';
+const CACHE_NAME = 'my-job-solution-offline-v3';
+
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -9,6 +11,7 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'CACHE_PAGE' && event.data.url) {
     event.waitUntil((async () => {
@@ -17,18 +20,22 @@ self.addEventListener('message', event => {
     })());
   }
 });
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
-      const response = await fetch(req);
+      // 'no-store' stops the browser's HTTP cache from serving an old index.html / script
+      const response = await fetch(req, { cache: 'no-store' });
       if (response && (response.ok || response.type === 'opaque')) {
         try { await cache.put(req, response.clone()); } catch (e) {}
       }
       return response;
     } catch (e) {
+      // Offline: fall back to the last cached copy
       const cached = await cache.match(req);
       if (cached) return cached;
       if (req.mode === 'navigate') {
@@ -36,7 +43,10 @@ self.addEventListener('fetch', event => {
         const page = all.find(k => k.url.includes('.html'));
         if (page) return cache.match(page);
       }
-      return new Response('Offline: এই রিসোর্সটি আগে ক্যাশ করা হয়নি।', {status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}});
+      return new Response('Offline: এই রিসোর্সটি আগে ক্যাশ করা হয়নি।', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
     }
   })());
 });
