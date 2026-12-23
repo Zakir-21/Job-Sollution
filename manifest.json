@@ -1,6 +1,6 @@
 {
-  "name": "My Job Solution",
-  "short_name": "MJS",
+  "name": "Zem Solution",
+  "short_name": "Zem Solution",
   "description": "সরকারি চাকরির প্রস্তুতি - প্রশ্ন, পরীক্ষা ও নোট",
   "start_url": "./index.html",
   "scope": "./",
@@ -10,8 +10,23 @@
   "theme_color": "#244bb2",
   "lang": "bn",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
