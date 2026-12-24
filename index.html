@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn"><head><script id="mjs-backup-seed">window.MJS_BACKUP_DATA={};</script><script id="mjs-backup-seed">window.MJS_BACKUP_DATA={};</script>
+<html lang="bn"><head><script>window.mjsExpMap=window.mjsExpMap||new Map();</script><script id="mjs-backup-seed">window.MJS_BACKUP_DATA={};</script><script id="mjs-backup-seed">window.MJS_BACKUP_DATA={};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- PWA: Add to Home Screen support -->
@@ -14994,10 +14994,13 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
             }
           }
 
-          const explanationHtml = showRevealed ? renderDetailedExplanationBox(q) : '';
+          const expState = (window.mjsExpMap || new Map()).get(String(q.id));
+          const explanationOpen = expState === undefined ? showRevealed : expState === 'open';
+          const explanationHtml = explanationOpen ? renderDetailedExplanationBox(q) : '';
+          const actionBarHtml = window.mjsQuestionBar ? window.mjsQuestionBar(q, explanationOpen) : '';
 
           return `
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs" data-qid="${escapeHtml(String(q.id))}">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">
@@ -15006,7 +15009,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
                   ${renderExamNoteBadge(q.examNote)}
                 </div>
                 ${resultBadge}
-                ${mjsAdminQuestionActions(q)}${window.mjsReportButton(q)}
+                ${mjsAdminQuestionActions(q)}
               </div>
 
               <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
@@ -15017,7 +15020,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
                 ${optionsHtml}
               </div>
 
-              ${explanationHtml}
+              ${actionBarHtml}${explanationHtml}
             </div>
           `;
         })
@@ -16612,7 +16615,7 @@ window.saveProfileInfo=function(){};
   window.mjsReportButton=function(q){
     if(!q||q.id==null)return '';
     if(typeof window.getProfileAdminState==='function'&&window.getProfileAdminState())return '';
-    return `<button type="button" onclick="mjsOpenQuestionReport('${encodeURIComponent(String(q.id))}')" class="mjs-question-report-button inline-flex items-center gap-0.5 rounded-md border border-rose-200 bg-rose-50 text-rose-700 px-1.5 py-0.5 text-[10px] leading-tight font-semibold" title="এই প্রশ্নে ভুল রিপোর্ট করুন" aria-label="ভুল রিপোর্ট"><i class="fa-solid fa-flag text-[9px]"></i> ভুল রিপোর্ট</button>`;
+    return `<button type="button" onclick="mjsOpenQuestionReport('${encodeURIComponent(String(q.id))}')" class="mjs-question-report-button inline-flex items-center justify-center w-[30px] h-[30px] rounded-[9px] border border-rose-200 bg-rose-50 text-rose-600" title="ভুল রিপোর্ট" aria-label="ভুল রিপোর্ট"><i class="fa-solid fa-flag"></i></button>`;
   };
   function ensureModal(){
     if(document.getElementById('mjsQuestionReportModal'))return;
@@ -17031,6 +17034,313 @@ window.saveProfileInfo=function(){};
   refresh();
 })();
 </script>
+
+<style id="mjs-question-actions-v1">
+.mjs-qa-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed #e2e8f0}
+.mjs-qa-right{display:flex;align-items:center;gap:8px}
+.mjs-qa-btn{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:12px;cursor:pointer;transition:.15s}
+.mjs-qa-bar .mjs-question-report-button{width:30px;height:30px;font-size:12px;border-radius:9px}
+.mjs-qa-btn:active{transform:scale(.94)}
+.mjs-qa-btn i{transition:transform .25s}
+.mjs-qa-btn.is-open i{transform:rotate(180deg)}
+#mjsPhotoCard{position:fixed;inset:0;z-index:10010;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.74);padding:14px}
+#mjsPhotoCard.is-open{display:flex}
+.mjs-pc-wrap{width:min(420px,100%);display:flex;flex-direction:column;gap:10px;max-height:100%}
+.mjs-pc-close{align-self:flex-end;background:#fff;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;color:#0f172a;cursor:pointer}
+.mjs-pc{--pc1:#244bb2;--pc2:#0f2a6e;border-radius:26px;overflow:auto;color:#fff;background:linear-gradient(160deg,var(--pc1),var(--pc2));box-shadow:0 20px 40px rgba(0,0,0,.35);position:relative;padding:22px 20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 150px)}
+.mjs-pc:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);right:-70px;top:-70px}
+.mjs-pc-head{display:flex;align-items:center;gap:12px;position:relative}
+.mjs-pc-icon{font-size:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.mjs-pc-cat{font-weight:800;font-size:16px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:999px}
+.mjs-pc-q{font-size:18px;font-weight:700;line-height:1.55;position:relative;background:rgba(255,255,255,.14);border-radius:18px;padding:14px}
+.mjs-pc-opts{display:flex;flex-direction:column;gap:8px;position:relative}
+.mjs-pc-opt{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.94);color:#1e293b;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.5}
+.mjs-pc-opt b{min-width:26px;height:26px;border-radius:8px;background:var(--pc1);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.mjs-pc-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mjs-pc-actions button{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:#fff;color:#0f172a;font-size:14px;cursor:pointer}
+.mjs-pc-actions button.is-primary{background:#244bb2;color:#fff}
+.mjs-flash{animation:mjsFlash 1.6s ease}
+@keyframes mjsFlash{0%{box-shadow:0 0 0 4px #f59e0b}100%{box-shadow:0 0 0 0 transparent}}
+</style>
+
+<div id="mjsPhotoCard" aria-modal="true" role="dialog"><div class="mjs-pc-wrap"><button type="button" class="mjs-pc-close" aria-label="বন্ধ করুন" onclick="mjsClosePhotoCard()">✕</button><div id="mjsPhotoCardBody"></div></div></div>
+<script id="mjs-question-actions-js">
+(function(){
+  var BN = ['ক','খ','গ','ঘ','ঙ','চ'];
+  // Order matters: 'বাংলাদেশ' must be checked before 'বাংলা'.
+  var CATS = [
+    {k:['আন্তর্জাতিক','International','বিশ্ব'], name:'আন্তর্জাতিক', icon:'\uf0ac', c:['#0ea5e9','#1e3a8a']},
+    {k:['বাংলাদেশ','Bangladesh'], name:'বাংলাদেশ', icon:'\uf024', c:['#16a34a','#064e3b']},
+    {k:['বিজ্ঞান','Science'], name:'বিজ্ঞান', icon:'\uf0c3', c:['#8b5cf6','#4c1d95']},
+    {k:['গণিত','গাণিতিক','Math'], name:'গণিত', icon:'\uf1ec', c:['#f97316','#9a3412']},
+    {k:['ইংরেজি','English','Grammar'], name:'ইংরেজি', icon:'\uf1ab', c:['#ec4899','#831843']},
+    {k:['বাংলা','Bangla'], name:'বাংলা', icon:'\uf518', c:['#14b8a6','#134e4a']},
+    {k:['সংবিধান','রাষ্ট্র','Polity'], name:'সংবিধান', icon:'\uf66f', c:['#6366f1','#312e81']},
+    {k:['বুদ্ধি','Reasoning','IQ'], name:'বুদ্ধিমত্তা', icon:'\uf5dc', c:['#ca8a04','#713f12']}
+  ];
+  var DEF = {name:'সাধারণ', icon:'\uf059', c:['#244bb2','#0f2a6e']};
+  var current = null;
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+
+  // Find a question anywhere in the bank
+  function locate(id){
+    if (typeof appState === 'undefined') return null;
+    var subs = (appState.questionBank && appState.questionBank.subjects) || {};
+    for (var s in subs){
+      var tops = (subs[s] && subs[s].topics) || {};
+      for (var t in tops){
+        var arr = tops[t] || [];
+        for (var i=0;i<arr.length;i++){
+          if (String(arr[i].id) === String(id)) return {q:arr[i], subject:s, topic:t};
+        }
+      }
+    }
+    return null;
+  }
+
+  function theme(loc){
+    var hay = (loc.subject||'') + ' ' + (loc.topic||'') + ' ' + (loc.q.topicName||'');
+    for (var i=0;i<CATS.length;i++){
+      var c = CATS[i];
+      for (var j=0;j<c.k.length;j++){ if (hay.indexOf(c.k[j]) > -1) return c; }
+    }
+    return DEF;
+  }
+
+  function cardHTML(loc){
+    var q = loc.q, th = theme(loc);
+    var opts = (q.options||[]).map(function(o,i){
+      return '<div class="mjs-pc-opt"><b>'+(BN[i]||(i+1))+'</b><span>'+esc(o)+'</span></div>';
+    }).join('');
+    return '<div class="mjs-pc" style="--pc1:'+th.c[0]+';--pc2:'+th.c[1]+'">'
+      + '<div class="mjs-pc-head"><span class="mjs-pc-icon"><i class="fa-solid">'+th.icon+'</i></span><span class="mjs-pc-cat">'+esc(th.name)+'</span></div>'
+      + '<div class="mjs-pc-q">'+esc(q.question||'')+'</div>'
+      + '<div class="mjs-pc-opts">'+opts+'</div>'
+      + '</div>';
+  }
+
+  function render(){
+    var body = document.getElementById('mjsPhotoCardBody');
+    if (!body || !current) return;
+    var th = theme(current.loc);
+    var actions = current.mode === 'shared'
+      ? '<button type="button" class="is-primary" onclick="mjsPhotoMore()">More</button>'
+      : '<button type="button" onclick="mjsDownloadPhoto()"><i class="fa-solid fa-download"></i> ডাউনলোড</button>';
+    body.innerHTML = cardHTML(current.loc)
+      + '<div class="mjs-pc-actions" style="margin-top:10px">'+actions+'</div>';
+  }
+
+  function ensureModal(){
+    if (document.getElementById('mjsPhotoCard')) return;
+    var d = document.createElement('div');
+    d.id = 'mjsPhotoCard';
+    d.innerHTML = '<div class="mjs-pc-wrap"><button type="button" class="mjs-pc-close" aria-label="বন্ধ করুন" onclick="mjsClosePhotoCard()">✕</button><div id="mjsPhotoCardBody"></div></div>';
+    d.addEventListener('click', function(e){ if (e.target === d) mjsClosePhotoCard(); });
+    document.body.appendChild(d);
+  }
+
+  window.mjsClosePhotoCard = function(){
+    var m = document.getElementById('mjsPhotoCard');
+    if (m) m.classList.remove('is-open');
+    current = null;
+  };
+
+  window.mjsOpenPhotoCard = function(encId, mode){
+    var id = decodeURIComponent(encId);
+    var loc = locate(id);
+    if (!loc){ if (typeof showToast==='function') showToast('প্রশ্নটি পাওয়া যায়নি।','warning'); return; }
+    ensureModal();
+    current = {id:id, loc:loc, mode:mode||'camera'};
+    render();
+    document.getElementById('mjsPhotoCard').classList.add('is-open');
+  };
+
+  // ---- Download the photo card as PNG (questions + options only) ----
+  function wrapWords(ctx, text, maxW){
+    var words = String(text||'').split(/\s+/), lines = [], line = '';
+    words.forEach(function(w){
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  window.mjsDownloadPhoto = async function(){
+    if (!current) return;
+    try {
+      await document.fonts.load('700 40px "Hind Siliguri"');
+      await document.fonts.load('900 40px "Font Awesome 6 Free"');
+    } catch(e){}
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var q = current.loc.q, th = theme(current.loc);
+
+    var g = x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, th.c[0]); g.addColorStop(1, th.c[1]);
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    x.fillStyle = 'rgba(255,255,255,.12)';
+    x.beginPath(); x.arc(W-120, 120, 260, 0, Math.PI*2); x.fill();
+
+    // Header: category icon + name
+    x.textBaseline = 'middle';
+    x.fillStyle = '#ffffff';
+    x.font = '900 84px "Font Awesome 6 Free", sans-serif';
+    x.fillText(th.icon, 90, 150);
+    x.font = '800 54px "Hind Siliguri", sans-serif';
+    x.fillText(th.name, 200, 150);
+
+    // Layout with a scale factor, shrink until it fits
+    function layout(scale, draw){
+      var y = 300;
+      var qFont = Math.round(56*scale), oFont = Math.round(44*scale);
+      x.font = '700 '+qFont+'px "Hind Siliguri", sans-serif';
+      var qLines = wrapWords(x, q.question||'', W-260);
+      var qLH = Math.round(qFont*1.5);
+      if (draw){
+        x.fillStyle = 'rgba(255,255,255,.14)';
+        roundRect(x, 90, y-30, W-180, qLines.length*qLH+60, 30); x.fill();
+        x.fillStyle = '#ffffff';
+        qLines.forEach(function(l,i){ x.fillText(l, 130, y + i*qLH + qLH/2 - 8); });
+      }
+      y += qLines.length*qLH + 90;
+      x.font = '600 '+oFont+'px "Hind Siliguri", sans-serif';
+      var optLH = Math.round(oFont*1.45), padY = 26;
+      (q.options||[]).forEach(function(o,i){
+        var lines = wrapWords(x, o, W-300);
+        var h = Math.max(lines.length*optLH, optLH) + padY*2;
+        if (draw){
+          x.fillStyle = 'rgba(255,255,255,.95)';
+          roundRect(x, 90, y, W-180, h, 26); x.fill();
+          x.fillStyle = th.c[0];
+          roundRect(x, 120, y + h/2 - 28, 56, 56, 14); x.fill();
+          x.fillStyle = '#ffffff';
+          x.font = '700 '+Math.round(oFont*0.8)+'px "Hind Siliguri", sans-serif';
+          x.textAlign = 'center';
+          x.fillText(BN[i]||String(i+1), 148, y + h/2 + 2);
+          x.textAlign = 'left';
+          x.font = '600 '+oFont+'px "Hind Siliguri", sans-serif';
+          x.fillStyle = '#1e293b';
+          lines.forEach(function(l,k){ x.fillText(l, 200, y + padY + k*optLH + optLH/2); });
+        }
+        y += h + 18;
+      });
+      return y;
+    }
+    var scale = 1, endY = layout(scale, false);
+    while (endY > H - 140 && scale > 0.5){ scale -= 0.05; endY = layout(scale, false); }
+    layout(scale, true);
+
+    x.fillStyle = 'rgba(255,255,255,.85)';
+    x.font = '600 32px "Hind Siliguri", sans-serif';
+    x.textAlign = 'center';
+    x.fillText('Zem Solution', W/2, H-60);
+
+    c.toBlob(function(blob){
+      if (!blob) return;
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'prashno-' + Date.now() + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }, 'image/png');
+  };
+
+  function roundRect(ctx, x0, y0, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x0+r, y0);
+    ctx.arcTo(x0+w, y0, x0+w, y0+h, r);
+    ctx.arcTo(x0+w, y0+h, x0, y0+h, r);
+    ctx.arcTo(x0, y0+h, x0, y0, r);
+    ctx.arcTo(x0, y0, x0+w, y0, r);
+    ctx.closePath();
+  }
+
+  // ---- Share link: ?q=<id>  (query string, because the app uses the hash for tabs) ----
+  window.mjsShareQuestion = async function(encId){
+    var id = decodeURIComponent(encId);
+    var url = location.origin + location.pathname + '?q=' + encodeURIComponent(id);
+    var loc = locate(id);
+    var text = (loc && loc.q.question) || 'প্রশ্ন';
+    if (navigator.share){
+      try { await navigator.share({title:'Zem Solution', text:text, url:url}); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      if (typeof showToast==='function') showToast('শেয়ার লিংক কপি হয়েছে।','success');
+    } catch(e){
+      window.prompt('এই লিংকটি কপি করুন:', url);
+    }
+  };
+
+  // "More": go to the question's real place in the app
+  window.mjsPhotoMore = function(){
+    if (!current) return;
+    var loc = current.loc, id = current.id;
+    mjsClosePhotoCard();
+    if (typeof switchTab === 'function') switchTab('subjects');
+    appState.selectedSubject = loc.subject;
+    appState.selectedTopic = loc.topic;
+    if (typeof renderSubjectsView === 'function') renderSubjectsView();
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch(e){}
+    setTimeout(function(){
+      var els = document.querySelectorAll('[data-qid]');
+      for (var i=0;i<els.length;i++){
+        if (els[i].getAttribute('data-qid') === String(id)){
+          els[i].scrollIntoView({behavior:'smooth', block:'center'});
+          els[i].classList.add('mjs-flash');
+          setTimeout(function(el){ return function(){ el.classList.remove('mjs-flash'); }; }(els[i]), 1700);
+          break;
+        }
+      }
+    }, 200);
+  };
+
+  // ---- Explanation arrow toggle ----
+  window.mjsToggleExplain = function(encId, el){
+    var id = decodeURIComponent(encId);
+    var isOpen = el && el.getAttribute('aria-expanded') === 'true';
+    window.mjsExpMap.set(String(id), isOpen ? 'closed' : 'open');
+    if (typeof renderPracticeTopic === 'function') renderPracticeTopic();
+  };
+
+  // ---- Action bar used by the practice card ----
+  window.mjsQuestionBar = function(q, open){
+    var e = encodeURIComponent(String(q.id));
+    var rep = typeof window.mjsReportButton === 'function' ? window.mjsReportButton(q) : '';
+    return '<div class="mjs-qa-bar">'
+      + '<button type="button" class="mjs-qa-btn'+(open?' is-open':'')+'" aria-expanded="'+(open?'true':'false')+'" aria-label="ব্যাখ্যা" title="ব্যাখ্যা" onclick="mjsToggleExplain(\''+e+'\', this)"><i class="fa-solid fa-chevron-down"></i></button>'
+      + '<div class="mjs-qa-right">'+rep
+      + '<button type="button" class="mjs-qa-btn" title="ফটো কার্ড" aria-label="ফটো কার্ড" onclick="mjsOpenPhotoCard(\''+e+'\',\'camera\')"><i class="fa-solid fa-camera"></i></button>'
+      + '<button type="button" class="mjs-qa-btn" title="শেয়ার" aria-label="শেয়ার" onclick="mjsShareQuestion(\''+e+'\')"><i class="fa-solid fa-share-nodes"></i></button>'
+      + '</div></div>';
+  };
+
+  // ---- Open a shared link: ?q=<id> shows the photo card first ----
+  function handleSharedLink(){
+    var m = location.search.match(/[?&]q=([^&]+)/);
+    if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      if (locate(id)){
+        clearInterval(iv);
+        window.mjsOpenPhotoCard(encodeURIComponent(id), 'shared');
+      } else if (tries > 160){
+        clearInterval(iv);
+        if (typeof showToast==='function') showToast('প্রশ্নটি লোড হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।','warning');
+      }
+    }, 250);
+  }
+  window.addEventListener('load', handleSharedLink);
+})();
+</script>
+
 </body></html>
 
 <style id="mjs-profile-panels-popup">
