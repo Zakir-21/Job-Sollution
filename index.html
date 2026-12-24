@@ -17070,6 +17070,16 @@ button.mjs-pc-opt:active{transform:scale(.98)}
 .mjs-pc-actions button{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:#fff;color:#0f172a;font-size:14px;cursor:pointer}
 .mjs-pc-actions button.is-primary{background:#244bb2;color:#fff}
 .mjs-pc-loading{text-align:center;font-weight:700;padding:30px 10px}
+.mjs-cap{background:#fff;color:#0f172a;border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.mjs-cap h3{font-weight:800;font-size:18px;margin:0}
+.mjs-cap p{margin:0;font-size:14px;color:#475569}
+.mjs-cap canvas{border-radius:12px;max-width:100%;height:auto;background:#f1f5f9}
+.mjs-cap input{width:100%;box-sizing:border-box;border:2px solid #cbd5e1;border-radius:12px;padding:10px;font-size:18px;text-align:center;letter-spacing:4px;text-transform:uppercase;font-family:inherit}
+.mjs-cap input:focus{outline:none;border-color:#244bb2}
+.mjs-cap-msg{color:#b91c1c;font-weight:700;min-height:20px;font-size:14px;text-align:center}
+.mjs-cap-row{display:flex;gap:8px;width:100%}
+.mjs-cap-row button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:15px;cursor:pointer;background:#eef3ff;color:#244bb2}
+.mjs-cap-row button.is-primary{background:#244bb2;color:#fff}
 .mjs-flash{animation:mjsFlash 1.6s ease}
 @keyframes mjsFlash{0%{box-shadow:0 0 0 4px #f59e0b}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes mjsDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-7px) rotate(5deg)}}
@@ -17117,6 +17127,7 @@ button.mjs-pc-opt:active{transform:scale(.98)}
     var r = await fetch(url, {headers:{apikey:'sb_publishable_9NStbLbISpddFpRzCS3KoA_b9YlOsAY'}});
     if (!r.ok) throw new Error('Supabase ' + r.status);
     var rows = await r.json();
+    console.info('[shared link] id=' + id + ' rows=' + (Array.isArray(rows) ? rows.length : 'bad'));
     if (!Array.isArray(rows) || !rows.length) return null;
     var bank = (typeof rowsToBank === 'function') ? rowsToBank(rows) : null;
     if (!bank || !bank.subjects) return null;
@@ -17164,6 +17175,15 @@ button.mjs-pc-opt:active{transform:scale(.98)}
     var body = document.getElementById('mjsPhotoCardBody');
     if (!body || !current) return;
     var shared = current.mode === 'shared';
+    if (shared && !current.verified){
+      body.innerHTML = captchaHTML();
+      drawCaptcha();
+      return;
+    }
+    if (current.error){
+      body.innerHTML = '<div class="mjs-pc" style="--pc1:#244bb2;--pc2:#0f2a6e"><div class="mjs-pc-loading">'+esc(current.error)+'</div></div>';
+      return;
+    }
     if (!current.loc){
       body.innerHTML = '<div class="mjs-pc" style="--pc1:#244bb2;--pc2:#0f2a6e"><div class="mjs-pc-loading">প্রশ্ন লোড হচ্ছে…</div></div>';
       return;
@@ -17182,6 +17202,73 @@ button.mjs-pc-opt:active{transform:scale(.98)}
       + '</div>'
       + '<div class="mjs-pc-actions">'+actions+'</div>';
   }
+
+
+  var CAP_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function newCode(){
+    var out=''; for (var i=0;i<5;i++) out += CAP_CHARS.charAt(Math.floor(Math.random()*CAP_CHARS.length));
+    return out;
+  }
+  function captchaHTML(){
+    return '<div class="mjs-cap">'
+      + '<h3>নিরাপত্তা যাচাই</h3>'
+      + '<p>নিচের কোডটি লিখে যাচাই করুন</p>'
+      + '<canvas id="mjsCaptchaCanvas" width="260" height="80"></canvas>'
+      + '<input id="mjsCaptchaInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="কোড লিখুন" onkeydown="if(event.key===\'Enter\')mjsCaptchaSubmit()">'
+      + '<div id="mjsCaptchaMsg" class="mjs-cap-msg"></div>'
+      + '<div class="mjs-cap-row"><button type="button" onclick="mjsCaptchaRefresh()">নতুন কোড</button><button type="button" class="is-primary" onclick="mjsCaptchaSubmit()">যাচাই করুন</button></div>'
+      + '</div>';
+  }
+  function drawCaptcha(){
+    var cv = document.getElementById('mjsCaptchaCanvas');
+    if (!cv || !current) return;
+    var x = cv.getContext('2d'), W = cv.width, H = cv.height;
+    function rnd(n){ return Math.random()*n; }
+    x.fillStyle = '#f1f5f9'; x.fillRect(0,0,W,H);
+    for (var i=0;i<6;i++){
+      x.strokeStyle = 'hsl('+rnd(360)+',55%,'+(40+rnd(25))+'%)';
+      x.lineWidth = 1 + rnd(2);
+      x.beginPath(); x.moveTo(rnd(W),rnd(H));
+      x.bezierCurveTo(rnd(W),rnd(H),rnd(W),rnd(H),rnd(W),rnd(H)); x.stroke();
+    }
+    var code = current.captcha;
+    for (var k=0;k<code.length;k++){
+      x.save();
+      x.translate(38 + k*42, H/2);
+      x.rotate((rnd(1)-0.5)*0.6);
+      x.font = '700 40px "Courier New", monospace';
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = 'hsl('+rnd(360)+',60%,30%)';
+      x.fillText(code.charAt(k), 0, 0);
+      x.restore();
+    }
+    for (var d=0; d<60; d++){
+      x.fillStyle = 'rgba(30,41,59,.35)';
+      x.fillRect(rnd(W), rnd(H), 2, 2);
+    }
+  }
+  window.mjsCaptchaRefresh = function(){
+    if (!current) return;
+    current.captcha = newCode();
+    drawCaptcha();
+    var inp = document.getElementById('mjsCaptchaInput'); if (inp){ inp.value=''; inp.focus(); }
+    var msg = document.getElementById('mjsCaptchaMsg'); if (msg) msg.textContent='';
+  };
+  window.mjsCaptchaSubmit = function(){
+    if (!current || current.mode !== 'shared' || current.verified) return;
+    var inp = document.getElementById('mjsCaptchaInput');
+    var v = ((inp && inp.value) || '').trim().toUpperCase().replace(/\s+/g,'');
+    if (v !== current.captcha){
+      var msg = document.getElementById('mjsCaptchaMsg');
+      if (msg) msg.textContent = 'কোডটি সঠিক নয়, নতুন কোড দেওয়া হলো।';
+      current.captcha = newCode();
+      drawCaptcha();
+      if (inp){ inp.value=''; inp.focus(); }
+      return;
+    }
+    current.verified = true;
+    render();
+  };
 
   function ensureModal(){
     if (document.getElementById('mjsPhotoCard')) return;
@@ -17380,29 +17467,28 @@ button.mjs-pc-opt:active{transform:scale(.98)}
       + '</div></div>';
   };
 
-  // ---- Shared link: show the question immediately, then answer it ----
-  async function handleSharedLink(){
+  // ---- Shared link: captcha first; the question is fetched in parallel ----
+  function handleSharedLink(){
     var m = location.search.match(/[?&]q=([^&]+)/);
     if (!m) return;
     var id = decodeURIComponent(m[1]);
-    var loc = locate(id);
-    current = {id:id, loc:loc, mode:'shared', answered:null};
+    current = {id:id, loc:locate(id), mode:'shared', answered:null, verified:false, captcha:newCode(), error:null};
     openModal();
-    if (loc) return;
-    try {
-      var fetched = await fetchOne(id);
+    if (current.loc) return;
+    fetchOne(id).then(function(f){
       if (!current || current.id !== id) return;
-      if (!fetched){
-        if (typeof showToast==='function') showToast('প্রশ্নটি পাওয়া যায়নি।','warning');
-        mjsClosePhotoCard();
-        return;
+      if (f){ current.loc = locate(id) || f; }
+      else {
+        var late = locate(id);
+        if (late) current.loc = late;
+        else current.error = 'এই লিংকের প্রশ্নটি ডেটাবেসে পাওয়া যায়নি (ID: '+id+')।';
       }
-      current.loc = locate(id) || fetched;
       render();
-    } catch(e){
-      if (typeof showToast==='function') showToast('প্রশ্ন আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।','warning');
-      mjsClosePhotoCard();
-    }
+    }).catch(function(){
+      if (!current || current.id !== id) return;
+      current.error = 'প্রশ্ন আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+      render();
+    });
   }
   window.addEventListener('load', handleSharedLink);
 })();
