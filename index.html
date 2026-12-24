@@ -17205,6 +17205,10 @@ button.mjs-pc-opt:active{transform:scale(.98)}
 
 
   var CAP_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  // Remember on this device that the captcha was passed once
+  var CAP_KEY = 'mjs_shared_captcha_passed_v1';
+  function hasCaptchaPassed(){ try { return localStorage.getItem(CAP_KEY) === '1'; } catch(e){ return false; } }
+  function setCaptchaPassed(){ try { localStorage.setItem(CAP_KEY, '1'); } catch(e){} }
   function newCode(){
     var out=''; for (var i=0;i<5;i++) out += CAP_CHARS.charAt(Math.floor(Math.random()*CAP_CHARS.length));
     return out;
@@ -17267,6 +17271,7 @@ button.mjs-pc-opt:active{transform:scale(.98)}
       return;
     }
     current.verified = true;
+    setCaptchaPassed();
     render();
   };
 
@@ -17486,9 +17491,11 @@ button.mjs-pc-opt:active{transform:scale(.98)}
     if (!m) return;
     var id = decodeURIComponent(m[1]);
     var cached = locate(id);
-    current = {id:id, loc:cached, mode:'shared', answered:null, verified:!!cached, captcha:newCode(), error:null};
+    // Skip the captcha only when this device already passed it AND the question is cached here
+    var skip = !!(cached && hasCaptchaPassed());
+    current = {id:id, loc:cached, mode:'shared', answered:null, verified:skip, captcha:newCode(), error:null};
     openModal();
-    if (cached) return;
+    if (skip) return;
     var fetchP = fetchOne(id).catch(function(){ return null; });
     fetchP.then(function(f){
       if (!current || current.id !== id) return;
