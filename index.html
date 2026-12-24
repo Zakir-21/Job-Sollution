@@ -17467,27 +17467,38 @@ button.mjs-pc-opt:active{transform:scale(.98)}
       + '</div></div>';
   };
 
-  // ---- Shared link: captcha first; the question is fetched in parallel ----
+  // Wait for the full local bank (it may still be loading) before giving up
+  function waitForLocal(id, ms){
+    return new Promise(function(resolve){
+      var t0 = Date.now();
+      (function tick(){
+        var l = locate(id);
+        if (l) return resolve(l);
+        if (Date.now() - t0 > ms) return resolve(null);
+        setTimeout(tick, 500);
+      })();
+    });
+  }
+
+  // ---- Shared link: captcha first (unless the question is already on this device); fetch in parallel ----
   function handleSharedLink(){
     var m = location.search.match(/[?&]q=([^&]+)/);
     if (!m) return;
     var id = decodeURIComponent(m[1]);
-    current = {id:id, loc:locate(id), mode:'shared', answered:null, verified:false, captcha:newCode(), error:null};
+    var cached = locate(id);
+    current = {id:id, loc:cached, mode:'shared', answered:null, verified:!!cached, captcha:newCode(), error:null};
     openModal();
-    if (current.loc) return;
-    fetchOne(id).then(function(f){
+    if (cached) return;
+    var fetchP = fetchOne(id).catch(function(){ return null; });
+    fetchP.then(function(f){
       if (!current || current.id !== id) return;
-      if (f){ current.loc = locate(id) || f; }
-      else {
-        var late = locate(id);
-        if (late) current.loc = late;
-        else current.error = 'এই লিংকের প্রশ্নটি ডেটাবেসে পাওয়া যায়নি (ID: '+id+')।';
-      }
-      render();
-    }).catch(function(){
-      if (!current || current.id !== id) return;
-      current.error = 'প্রশ্ন আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
-      render();
+      if (f){ current.loc = locate(id) || f; if (current.verified) render(); return; }
+      return waitForLocal(id, 20000).then(function(l){
+        if (!current || current.id !== id) return;
+        if (l){ current.loc = l; }
+        else { current.error = 'এই লিংকের প্রশ্নটি পাওয়া যায়নি (ID: '+id+')।'; }
+        render();
+      });
     });
   }
   window.addEventListener('load', handleSharedLink);
