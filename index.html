@@ -214,6 +214,12 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
 .sug-empty{color:#6b7785;text-align:center;padding:24px 8px}
 .sug-file-hidden{display:none}
 </style>
+<style id="mjsNoticeStyle">
+.mjs-notice-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px;color:#334155;font-size:15px;line-height:1.6}
+.mjs-notice-list li{padding-left:16px;position:relative}
+.mjs-notice-list li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:#244bb2}
+.mjs-notice-credit{display:block;text-align:right;font-size:13px;font-weight:700;color:#244bb2;text-decoration:none;margin-top:4px}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-800">
 
@@ -4162,7 +4168,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
       populateExamSubjects();
       // Do not rewrite the URL of a directly opened local HTML file.
       if(['http:','https:'].includes(location.protocol)){
-        try{history.replaceState({mjsRoute:true,tab:'home',panel:null},'',location.pathname+location.search+'#home')}catch(e){}
+        try{history.replaceState({mjsExitGuard:true},'',location.pathname+location.search);history.pushState({mjsRoute:true,tab:'home',panel:null},'',location.pathname+location.search+'#home')}catch(e){}
       }
       switchTab('home',true);
       renderCustomCards();
@@ -6368,6 +6374,51 @@ html body #examSubjectCheckboxes .exam-topic-dropdown label{text-align:left}
 /* keep each admin button row under its own card in the two-column grid */
 (function(){const host=document.getElementById('jobSolutionList');if(!host)return;
 new MutationObserver(function(){host.querySelectorAll(':scope>.mjs-job-admin-actions').forEach(function(a){const card=a.previousElementSibling;if(!card||!card.classList.contains('job-topic-card'))return;const cell=document.createElement('div');cell.className='mjs-job-cell';host.insertBefore(cell,card);cell.append(card,a);});}).observe(host,{childList:true});})();
+</script>
+<div id="mjsNoticeModal" style="display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.6);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:16px;max-width:448px;width:100%;padding:34px 24px 24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);">
+    <button id="mjsNoticeClose" type="button" aria-label="বন্ধ করুন" style="position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#e2e8f0;color:#334155;border:0;font-size:24px;line-height:1;cursor:pointer;z-index:2;">&times;</button>
+    <ul class="mjs-notice-list">
+      <li>অফলাইনে পড়া চালিয়ে যেতে, প্রতি আপডেটের পর Offline View করে রাখুন।</li>
+      <li>প্রশ্ন, উত্তর, ব্যাখ্যা ইত্যাদি অপ্রাসঙ্গিক বা ভুল মনে হলে রিপোর্ট করে জানিয়ে দিন।</li>
+    </ul>
+    <a class="mjs-notice-credit" href="https://www.facebook.com/share/1EsHThYa69/" target="_blank" rel="noopener">© Zakir Hossain</a>
+  </div>
+</div>
+<div id="mjsExitModal" style="display:none;position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,.6);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:16px;max-width:320px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);">
+    <p style="font-size:18px;font-weight:700;color:#1e293b;margin:0 0 20px;">Do you want to exit</p>
+    <div style="display:flex;gap:12px;">
+      <button id="mjsExitNo" type="button" style="flex:1;padding:11px 0;border-radius:12px;border:0;background:#e2e8f0;color:#334155;font-weight:700;font-size:16px;cursor:pointer;">No</button>
+      <button id="mjsExitYes" type="button" style="flex:1;padding:11px 0;border-radius:12px;border:0;background:#244bb2;color:#fff;font-weight:700;font-size:16px;cursor:pointer;">Yes</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var notice = document.getElementById('mjsNoticeModal');
+  function showNotice(){ notice.style.display = 'flex'; }
+  function hideNotice(){ notice.style.display = 'none'; }
+  document.getElementById('mjsNoticeClose').addEventListener('click', hideNotice);
+  notice.addEventListener('click', function(e){ if(e.target === notice) hideNotice(); });
+  window.addEventListener('load', function(){ setTimeout(showNotice, 300); });
+
+  var exitModal = document.getElementById('mjsExitModal');
+  var allowExit = false;
+  function showExit(){ exitModal.style.display = 'flex'; }
+  function hideExit(){ exitModal.style.display = 'none'; }
+  window.addEventListener('popstate', function(e){
+    if(e.state && e.state.mjsExitGuard && !allowExit){
+      history.forward();
+      showExit();
+    }
+  });
+  document.getElementById('mjsExitNo').addEventListener('click', hideExit);
+  document.getElementById('mjsExitYes').addEventListener('click', function(){
+    allowExit = true;
+    history.go(-2);
+  });
+})();
 </script>
 </body></html>
 
