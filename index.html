@@ -6155,12 +6155,14 @@ button.mjs-pc-opt:active{transform:scale(.98)}
     try {
       await loadPdfJs();
       const doc = await window.pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cssW = Math.max(200, box.clientWidth - 18);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2) * 1.5, 4.5);
+      const cssW = Math.max(200, (box.clientWidth || box.parentElement?.clientWidth || window.innerWidth - 40) - 18);
       for (let n = 1; n <= doc.numPages; n++) {
         const page = await doc.getPage(n);
         const base = page.getViewport({ scale: 1 });
-        const vp = page.getViewport({ scale: (cssW / base.width) * dpr });
+        let vp = page.getViewport({ scale: (cssW / base.width) * dpr });
+        const maxArea = 16000000; // iPhone/Safari canvas limit
+        if (vp.width * vp.height > maxArea) vp = page.getViewport({ scale: (cssW / base.width) * dpr * Math.sqrt(maxArea / (vp.width * vp.height)) });
         const cv = document.createElement('canvas');
         cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
         cv.style.width = cssW + 'px'; cv.style.height = 'auto';
