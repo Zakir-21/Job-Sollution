@@ -82,16 +82,16 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
 .mjs-bottom-nav{position:fixed;z-index:45;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid #e7ebf0;box-shadow:0 -5px 22px rgba(20,35,60,.07);padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));transition:transform .25s ease}
 .mjs-bottom-nav.is-hidden{transform:translateY(110%)}
 .mjs-nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:5px}
-.mjs-nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#59636f;border:0;background:transparent;padding:3px 2px;font-weight:700;font-size:12px}
-.mjs-nav-icon{width:56px;height:52px;border-radius:17px;background:#f1f3f5;display:grid;place-items:center;color:#3980e8;font-size:23px;transition:.2s}
-.mjs-nav-item.active .mjs-nav-icon{width:100%;height:64px;max-width:116px;background:#244bb2;color:#fff;border-radius:22px;box-shadow:0 8px 18px rgba(36,75,178,.25);font-size:26px}
+.mjs-nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#59636f;border:0;background:transparent;padding:2px 2px;font-weight:700;font-size:11px}
+.mjs-nav-icon{width:46px;height:42px;border-radius:14px;background:#f1f3f5;display:grid;place-items:center;color:#3980e8;font-size:19px;transition:.2s}
+.mjs-nav-item.active .mjs-nav-icon{width:100%;height:52px;max-width:92px;background:#244bb2;color:#fff;border-radius:18px;box-shadow:0 6px 14px rgba(36,75,178,.25);font-size:21px}
 .mjs-nav-item.active{color:#244bb2}
 .mjs-nav-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mjs-panel{background:#fff;border:1px solid #e8edf3;border-radius:22px;padding:18px;box-shadow:0 5px 18px rgba(25,45,80,.04)}
 .mjs-primary{background:#244bb2;color:white;border-radius:13px;padding:11px 16px;font-weight:700}
 .mjs-secondary{background:#eef3ff;color:#244bb2;border-radius:12px;padding:9px 13px;font-weight:700}
 .mjs-question{border:1px solid #e8edf3;border-radius:16px;padding:14px;background:#fff}
-@media(max-width:560px){.mjs-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mjs-home-card{min-height:136px}.mjs-home-icon{width:66px;height:66px;font-size:29px}.mjs-home-label{font-size:16px}.mjs-nav-icon{width:46px;height:43px;font-size:19px}.mjs-nav-item.active .mjs-nav-icon{height:55px}.mjs-nav-item{font-size:10px}}
+@media(max-width:560px){.mjs-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mjs-home-card{min-height:136px}.mjs-home-icon{width:66px;height:66px;font-size:29px}.mjs-home-label{font-size:16px}.mjs-nav-icon{width:40px;height:37px;font-size:19px}.mjs-nav-item.active .mjs-nav-icon{height:55px}.mjs-nav-item{font-size:10px}}
 .mjs-welcome-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:190px;overflow:hidden}.mjs-welcome-copy{flex:1}.mjs-total-questions-card{position:relative;isolation:isolate;flex:0 0 142px;min-height:154px;border:2px solid rgba(255,255,255,.78);border-radius:25px;background:linear-gradient(155deg,#fff8c9 0%,#ffe58b 48%,#ffc65f 100%);color:#263a78;box-shadow:0 9px 0 rgba(15,31,93,.22),0 13px 24px rgba(7,19,67,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 6px;transform:rotate(2deg);overflow:hidden}.mjs-total-questions-card:before{content:"";position:absolute;z-index:-1;width:115px;height:115px;border-radius:50%;background:rgba(255,255,255,.5);top:-65px;right:-36px}.mjs-total-illustration{display:flex;align-items:center;justify-content:center;gap:3px;height:43px}.mjs-total-book{font-size:34px;filter:drop-shadow(0 3px 1px rgba(30,45,90,.18))}.mjs-total-pencil{font-size:25px;transform:rotate(18deg);filter:drop-shadow(0 2px 1px rgba(30,45,90,.15))}.mjs-total-caption{font-size:12px;font-weight:800;color:#52618b}.mjs-total-questions-card strong{font-size:clamp(23px,5vw,32px);font-weight:900;line-height:1.1;color:#253f9b;text-shadow:0 2px 0 #fff;max-width:100%;overflow-wrap:anywhere}.mjs-total-bottom{font-size:9px;font-weight:700;color:#59668b;margin-top:3px}.mjs-total-spark{position:absolute;color:#e79b19;font-weight:900}.mjs-spark-one{left:10px;top:8px;font-size:19px}.mjs-spark-two{right:10px;bottom:8px;font-size:23px}#view-subjects #breadcrumbBar,#view-subjects~#dataStatusBar{display:none!important}body:has(#view-subjects:not(.hidden)) #dataStatusBar{display:none!important}
 @media(max-width:560px){.mjs-welcome-hero{min-height:160px;padding:17px!important;gap:8px}.mjs-total-questions-card{flex-basis:112px;min-height:135px;border-radius:21px}.mjs-total-illustration{height:34px}.mjs-total-book{font-size:28px}.mjs-total-pencil{font-size:21px}.mjs-total-caption{font-size:11px}.mjs-total-bottom{font-size:8px}.mjs-welcome-copy h2{font-size:23px!important;line-height:1.2}.mjs-welcome-copy p:last-child{font-size:11px;line-height:1.4}}
 </style>
@@ -521,7 +521,6 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-slate-900">সকল বিষয়সমূহ</h2>
-            <p class="text-sm text-slate-500">যেকোনো বিষয়ে ক্লিক করে তার অধীনস্থ টপিকগুলো দেখুন, নতুন টপিক আপলোড করুন ও অনুশীলন শুরু করুন</p>
           </div>
           <div class="relative w-full sm:w-64">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
@@ -2604,8 +2603,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
       if (!examNote || !examNote.trim()) return '';
       return `
         <span class="inline-flex items-start gap-1 max-w-full text-[9px] leading-tight font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 min-w-0">
-          <span class="text-[9px] leading-none">📌</span>
-          <span class="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal">${escapeHtml(examNote)}</span>
+          <span class="text-[9px] leading-none">📌 ${escapeHtml(examNote)}</span>
         </span>
       `;
     }
@@ -2958,7 +2956,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
 
       document.getElementById('selectedSubjectTitle').textContent = `${subj} — টপিকসমূহ`;
       document.getElementById('selectedSubjectSubtitle').textContent =
-        `মোট ${toBn(topicNames.length)}টি টপিক রয়েছে। অনুশীলন করতে টপিকে ক্লিক করুন অথবা উপরে সরাসরি নতুন টপিক আপলোড করুন।`;
+        `মোট ${toBn(topicNames.length)}টি টপিক রয়েছে।`;
       document.getElementById('directUploadSubjectLabel').textContent = subj;
 
       const grid = document.getElementById('topicsGrid');
@@ -3051,6 +3049,9 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
     }
 
     let practiceQuestionFilter = 'all';
+    let practiceShowLimit = 30;
+    let practiceLimitKey = '';
+    window.loadMorePracticeQuestions = function () { practiceShowLimit += 30; renderPracticeTopic(); };
     function filterPracticeQuestions(mode) { practiceQuestionFilter = mode; renderPracticeTopic(); }
 
     function updatePracticeDashboard() {
@@ -3112,28 +3113,7 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
       showToast('এই টপিকের অনুশীলন স্কোর রিসেট করা হয়েছে।', 'info');
     }
 
-    function renderPracticeTopic() {
-      const subj = appState.selectedSubject;
-      const topic = appState.selectedTopic;
-      const questions = appState.questionBank.subjects[subj]?.topics[topic] || [];
-
-      document.getElementById('practiceSubjectBadge').textContent = subj;
-      document.getElementById('practiceTopicTitle').textContent = subj==='Job Solution' ? mjsDisplayTopicName(topic, questions) : topic;
-      updatePracticeDashboard();
-
-      const listEl = document.getElementById('practiceQuestionsList');
-      const isReadMode = appState.practiceMode === 'read';
-
-      const visibleQuestions = questions.map((q, qIdx) => ({q, qIdx})).filter(({q}) => {
-        const choice = appState.practiceAnswers[`${subj}::${topic}::${q.id}`];
-        if (practiceQuestionFilter === 'wrong') return choice !== undefined && choice !== q.answerIndex;
-        if (practiceQuestionFilter === 'correct') return choice !== undefined && choice === q.answerIndex;
-        if (practiceQuestionFilter === 'skipped') return choice === undefined;
-        return true;
-      });
-      const filterTitle = practiceQuestionFilter === 'wrong' ? 'ভুল উত্তর' : practiceQuestionFilter === 'correct' ? 'সঠিক উত্তর' : practiceQuestionFilter === 'skipped' ? 'উত্তর দেননি' : '';
-      listEl.innerHTML = (practiceQuestionFilter !== 'all' ? `<div class="flex items-center justify-between gap-2 bg-indigo-50 rounded-xl p-3"><b class="text-indigo-800 text-sm">${filterTitle} — ${toBn(visibleQuestions.length)}টি প্রশ্ন</b><button type="button" onclick="filterPracticeQuestions('all')" class="text-indigo-700 font-bold text-sm underline">সব প্রশ্ন দেখুন</button></div>` : '') + (visibleQuestions.length ? visibleQuestions
-        .map(({q, qIdx}) => {
+    function buildPracticeCard(q, qIdx, subj, topic, isReadMode) {
           const key = `${subj}::${topic}::${q.id}`;
           const userChoice = appState.practiceAnswers[key];
           const isAnswered = userChoice !== undefined;
@@ -3218,8 +3198,51 @@ header{display:none!important}body.mjs-home header{display:block!important}heade
               ${actionBarHtml}${explanationHtml}
             </div>
           `;
-        })
+    }
+
+    // Update only the clicked question's card (fast). Falls back to full render when needed.
+    function refreshPracticeCard(questionId) {
+      if (practiceQuestionFilter !== 'all') { window.renderPracticeTopic(); return; }
+      const subj = appState.selectedSubject;
+      const topic = appState.selectedTopic;
+      const questions = appState.questionBank.subjects[subj]?.topics[topic] || [];
+      const idx = questions.findIndex((x) => String(x.id) === String(questionId));
+      const el = Array.from(document.querySelectorAll('#practiceQuestionsList [data-qid]'))
+        .find((e) => e.getAttribute('data-qid') === String(questionId));
+      if (idx < 0 || !el) { window.renderPracticeTopic(); return; }
+      el.outerHTML = buildPracticeCard(questions[idx], idx, subj, topic, appState.practiceMode === 'read');
+    }
+
+    function renderPracticeTopic() {
+      const subj = appState.selectedSubject;
+      const topic = appState.selectedTopic;
+      const questions = appState.questionBank.subjects[subj]?.topics[topic] || [];
+
+      document.getElementById('practiceSubjectBadge').textContent = subj;
+      document.getElementById('practiceTopicTitle').textContent = subj==='Job Solution' ? mjsDisplayTopicName(topic, questions) : topic;
+      updatePracticeDashboard();
+
+      const listEl = document.getElementById('practiceQuestionsList');
+      const isReadMode = appState.practiceMode === 'read';
+
+      const pageKey = subj + '::' + topic + '::' + practiceQuestionFilter;
+      if (pageKey !== practiceLimitKey) { practiceLimitKey = pageKey; practiceShowLimit = 30; }
+      const allVisible = questions.map((q, qIdx) => ({q, qIdx})).filter(({q}) => {
+        const choice = appState.practiceAnswers[`${subj}::${topic}::${q.id}`];
+        if (practiceQuestionFilter === 'wrong') return choice !== undefined && choice !== q.answerIndex;
+        if (practiceQuestionFilter === 'correct') return choice !== undefined && choice === q.answerIndex;
+        if (practiceQuestionFilter === 'skipped') return choice === undefined;
+        return true;
+      });
+      const visibleQuestions = allVisible.slice(0, practiceShowLimit);
+      const filterTitle = practiceQuestionFilter === 'wrong' ? 'ভুল উত্তর' : practiceQuestionFilter === 'correct' ? 'সঠিক উত্তর' : practiceQuestionFilter === 'skipped' ? 'উত্তর দেননি' : '';
+      listEl.innerHTML = (practiceQuestionFilter !== 'all' ? `<div class="flex items-center justify-between gap-2 bg-indigo-50 rounded-xl p-3"><b class="text-indigo-800 text-sm">${filterTitle} — ${toBn(allVisible.length)}টি প্রশ্ন</b><button type="button" onclick="filterPracticeQuestions('all')" class="text-indigo-700 font-bold text-sm underline">সব প্রশ্ন দেখুন</button></div>` : '') + (visibleQuestions.length ? visibleQuestions
+        .map(({q, qIdx}) => buildPracticeCard(q, qIdx, subj, topic, isReadMode))
         .join('') : `<div class="bg-white rounded-2xl border p-6 text-center text-slate-500">এই বিভাগে কোনো প্রশ্ন নেই।</div>`);
+      if (allVisible.length > visibleQuestions.length) {
+        const remaining = allVisible.length - visibleQuestions.length;
+        listEl.insertAdjacentHTML('beforeend', `<div class="text-center py-3"><button type="button" onclick="loadMorePracticeQuestions()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">আরও ৩০টি প্রশ্ন দেখুন (${toBn(remaining)}টি বাকি) ▼</button></div>`);
+      }
     }
 
     // =========================================================================
@@ -6419,6 +6442,179 @@ new MutationObserver(function(){host.querySelectorAll(':scope>.mjs-job-admin-act
   });
 })();
 </script>
+
+<style id="mjs-round-dare-and-compact">
+/* ডু অর ডাই: সাইটের কার্ভ ডিজাইন */
+html body #featureContent .dare-photo-card{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20160%2070%27%20preserveAspectRatio%3D%27xMidYMid%20meet%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%2716%27%3E%3Cpath%20stroke%3D%27%230e3a53%27%20d%3D%27M10%2060C10%2034%2029%2012%2052%2012S95%2034%2095%2060%27/%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%2725%27%20stroke-linecap%3D%27butt%27%20d%3D%27M55%2060C55%2034%2075%2012%20100%2012S148%2034%20148%2060%27/%3E%3Cpath%20stroke%3D%27%23db282c%27%20d%3D%27M55%2060C55%2034%2075%2012%20100%2012S148%2034%20148%2060%27/%3E%3C/g%3E%3C/svg%3E") right 10px top 9px/34px 15px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23f2a9ad%27%20d%3D%27M0%200H92C78%2016%2034%2022%2034%2062C34%20112%20100%20118%20100%20200H0Z%27/%3E%3Cpath%20fill%3D%27%23db282c%27%20d%3D%27M0%200H80C62%2018%2018%2026%2018%2066C18%20118%2082%20126%2080%20200H0Z%27/%3E%3Cpath%20fill%3D%27%230e3a53%27%20d%3D%27M0%200H64C44%2020%204%2030%204%2070C4%20122%2062%20132%2058%20200H0Z%27/%3E%3C/svg%3E") left top/46px 100% no-repeat,#fff!important; border:0!important;box-shadow:0 7px 16px rgba(14,40,65,.22)!important;color:#0e3a53!important;outline-color:transparent}
+html body #featureContent .dare-photo-card.is-active{outline:2px solid #f2a9ad!important;outline-offset:2px}
+html body #featureContent .dare-photo-card.is-correct{outline:3px solid #16a34a!important}
+html body #featureContent .dare-photo-card.is-wrong{outline:3px solid #e11d48!important}
+html body #featureContent .dare-card-content{padding-left:40px!important;color:#0e3a53!important}
+html body #featureContent .dare-card-top{color:#0e3a53!important}
+html body #featureContent .dare-question-bubble{background:rgba(255,255,255,.92)!important;border:1px solid #f2a9ad!important}
+
+/* প্রশ্ন তালিকা: ছোট বক্স, আলাদা নরম রঙ */
+html body #practiceQuestionsList > [data-qid]{padding:10px 12px!important;margin:0!important;border:0!important;border-radius:16px!important;box-shadow:0 3px 8px rgba(30,41,59,.08)!important;color:#1e293b!important;--qbg:#fdeee0}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+1){--qbg:#fdeee0}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+2){--qbg:#e3f0fb}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+3){--qbg:#e7f5e6}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+4){--qbg:#f8e6f1}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+5){--qbg:#fdf5d6}
+html body #practiceQuestionsList > [data-qid]:nth-child(6n+6){--qbg:#ebe7fa}
+html body #practiceQuestionsList > [data-qid]{background:var(--qbg)!important}
+html body #practiceQuestionsList > [data-qid] > div:first-child{margin-bottom:6px!important}
+html body #practiceQuestionsList > [data-qid] h3{font-size:15px!important;line-height:1.55!important;margin-bottom:8px!important;color:#1e293b!important}
+html body #practiceQuestionsList > [data-qid] .grid{gap:6px!important}
+html body #practiceQuestionsList > [data-qid] .grid > button{padding:7px 10px!important;font-size:14px!important;line-height:1.4!important;border-radius:11px!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(15,23,42,.08)!important;min-height:0!important}
+html body #practiceQuestionsList > [data-qid] .grid > button .w-7,html body #practiceQuestionsList > [data-qid] .grid > button .w-8{width:24px!important;height:24px!important;font-size:12px!important}
+html body #practiceQuestionsList > [data-qid] > .flex:last-child{margin-top:6px!important}
+</style>
+<style id="mjs-list-photo-design">
+html body #practiceQuestionsList{display:flex!important;flex-direction:column!important;gap:8px!important;}
+html body #practiceQuestionsList > [data-qid]{position:relative!important;overflow:hidden!important;margin:0!important;padding:16px 14px 14px!important;border:0!important;border-radius:24px!important;background:linear-gradient(135deg,var(--pc1,#14b8a6),var(--pc2,#134e4a))!important;color:#fff!important;box-shadow:0 8px 18px rgba(15,23,42,.18)!important;}
+html body #practiceQuestionsList > [data-qid]::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14);top:-120px;right:-90px;pointer-events:none;z-index:0}
+html body #practiceQuestionsList > [data-qid] > *{position:relative;z-index:1}
+html body #practiceQuestionsList > [data-qid] > div:first-child{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 12px!important;}
+html body #practiceQuestionsList > [data-qid] > div:first-child::before{content:var(--pc-icon,"\f059");font-family:"Font Awesome 6 Free";font-weight:900;width:46px;height:46px;border-radius:14px;background:#fff;color:var(--pc1,#14b8a6);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.14);flex-shrink:0}
+html body #practiceQuestionsList > [data-qid] > div:first-child > div:first-child > span{background:rgba(255,255,255,.24)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:4px 14px!important;font-size:13px!important}
+html body #practiceQuestionsList > [data-qid] h3{background:rgba(255,255,255,.18)!important;border-radius:18px!important;padding:12px 14px!important;margin:0 0 12px!important;color:#fff!important;font-size:17px!important;line-height:1.65!important;font-weight:700!important}
+html body #practiceQuestionsList > [data-qid] .grid{gap:8px!important;}
+html body #practiceQuestionsList > [data-qid] .grid > button{background:rgba(255,255,255,.94)!important;border:0!important;border-radius:16px!important;padding:10px 12px!important;color:#1e293b!important;box-shadow:none!important;min-height:0!important;align-items:center!important}
+html body #practiceQuestionsList > [data-qid] .grid > button.border-emerald-500{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a!important;color:#14532d!important}
+html body #practiceQuestionsList > [data-qid] .grid > button.border-rose-500{background:#ffe4e6!important;box-shadow:inset 0 0 0 2px #e11d48!important;color:#881337!important}
+html body #practiceQuestionsList > [data-qid] .grid > button > span:first-child{width:44px!important;height:44px!important;border-radius:12px!important;background:var(--pc1,#14b8a6)!important;color:#fff!important;font-size:18px!important;flex-shrink:0}
+html body #practiceQuestionsList > [data-qid] .grid > button > span:not(:first-child){font-size:16px!important;line-height:1.4!important}
+html body #practiceQuestionsList > [data-qid] .mjs-qa-btn{background:rgba(255,255,255,.22)!important;color:#fff!important;border:0!important}
+html body #practiceQuestionsList > [data-qid] .mjs-qa-btn i{color:#fff!important}
+</style>
+<style id="mjs-list-compact-v2">
+html body #practiceQuestionsList > [data-qid] > div:first-child::before{content:none!important;display:none!important}
+html body #practiceQuestionsList > [data-qid]{padding:9px 9px 9px!important;border-radius:18px!important;box-shadow:0 5px 12px rgba(15,23,42,.14)!important}
+html body #practiceQuestionsList > [data-qid]::before{width:170px!important;height:170px!important;top:-90px!important;right:-70px!important}
+html body #practiceQuestionsList > [data-qid] > div:first-child{gap:6px!important;margin:0 0 6px!important;flex-wrap:wrap!important}
+html body #practiceQuestionsList > [data-qid] > div:first-child > div:first-child{gap:6px!important;flex-wrap:wrap!important}
+html body #practiceQuestionsList > [data-qid] > div:first-child > div:first-child > span{padding:2px 10px!important;font-size:12px!important;line-height:1.4!important;max-width:100%!important}
+html body #practiceQuestionsList > [data-qid] h3{padding:8px 11px!important;margin:0 0 6px!important;font-size:14px!important;line-height:1.5!important;border-radius:12px!important}
+html body #practiceQuestionsList > [data-qid] .grid{gap:5px!important}
+html body #practiceQuestionsList > [data-qid] .grid > button{padding:6px 8px!important;border-radius:11px!important;gap:8px!important}
+html body #practiceQuestionsList > [data-qid] .grid > button > span:first-child{width:30px!important;height:30px!important;border-radius:9px!important;font-size:14px!important}
+html body #practiceQuestionsList > [data-qid] .grid > button > span:not(:first-child){font-size:14px!important;line-height:1.35!important}
+html body #practiceQuestionsList > [data-qid] .mjs-qa-btn{width:34px!important;height:30px!important;padding:0!important;border-radius:9px!important;font-size:12px!important}
+html body #practiceQuestionsList > [data-qid] .mjs-qa-bar{margin-top:6px!important}
+html body #practiceQuestionsList > [data-qid] .mjs-qa-bar > *{margin:0!important}
+</style>
+<style id="mjs-q-unified">
+html body .mjs-qcard, html body #view-exam #examQuestionsContainer > .mjs-qcard{position:relative!important;overflow:hidden!important;margin:0!important;padding:16px 14px 14px!important;border:0!important;border-radius:24px!important;background:linear-gradient(135deg,var(--pc1,#14b8a6),var(--pc2,#134e4a))!important;color:#fff!important;box-shadow:0 8px 18px rgba(15,23,42,.18)!important;}
+html body .mjs-qcard::before, html body #view-exam #examQuestionsContainer > .mjs-qcard::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14);top:-120px;right:-90px;pointer-events:none;z-index:0}
+html body .mjs-qcard > *, html body #view-exam #examQuestionsContainer > .mjs-qcard > *{position:relative;z-index:1}
+html body .mjs-qcard > div:first-child, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 12px!important;}
+html body .mjs-qcard > div:first-child::before, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child::before{content:var(--pc-icon,"\f059");font-family:"Font Awesome 6 Free";font-weight:900;width:46px;height:46px;border-radius:14px;background:#fff;color:var(--pc1,#14b8a6);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.14);flex-shrink:0}
+html body .mjs-qcard > div:first-child > div:first-child > span, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child > div:first-child > span{background:rgba(255,255,255,.24)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:4px 14px!important;font-size:13px!important}
+html body .mjs-qcard h3, html body #view-exam #examQuestionsContainer > .mjs-qcard h3{background:rgba(255,255,255,.18)!important;border-radius:18px!important;padding:12px 14px!important;margin:0 0 12px!important;color:#fff!important;font-size:17px!important;line-height:1.65!important;font-weight:700!important}
+html body .mjs-qcard .grid, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid{gap:8px!important;}
+html body .mjs-qcard .grid > button, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button{background:rgba(255,255,255,.94)!important;border:0!important;border-radius:16px!important;padding:10px 12px!important;color:#1e293b!important;box-shadow:none!important;min-height:0!important;align-items:center!important}
+html body .mjs-qcard .grid > button.border-emerald-500, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button.border-emerald-500{background:#dcfce7!important;box-shadow:inset 0 0 0 2px #16a34a!important;color:#14532d!important}
+html body .mjs-qcard .grid > button.border-rose-500, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button.border-rose-500{background:#ffe4e6!important;box-shadow:inset 0 0 0 2px #e11d48!important;color:#881337!important}
+html body .mjs-qcard .grid > button > span:first-child, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button > span:first-child{width:44px!important;height:44px!important;border-radius:12px!important;background:var(--pc1,#14b8a6)!important;color:#fff!important;font-size:18px!important;flex-shrink:0}
+html body .mjs-qcard .grid > button > span:not(:first-child), html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button > span:not(:first-child){font-size:16px!important;line-height:1.4!important}
+html body .mjs-qcard .mjs-qa-btn, html body #view-exam #examQuestionsContainer > .mjs-qcard .mjs-qa-btn{background:rgba(255,255,255,.22)!important;color:#fff!important;border:0!important}
+html body .mjs-qcard .mjs-qa-btn i, html body #view-exam #examQuestionsContainer > .mjs-qcard .mjs-qa-btn i{color:#fff!important}
+
+html body .mjs-qcard > div:first-child::before, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child::before{content:none!important;display:none!important}
+html body .mjs-qcard, html body #view-exam #examQuestionsContainer > .mjs-qcard{padding:9px 9px 9px!important;border-radius:18px!important;box-shadow:0 5px 12px rgba(15,23,42,.14)!important}
+html body .mjs-qcard::before, html body #view-exam #examQuestionsContainer > .mjs-qcard::before{width:170px!important;height:170px!important;top:-90px!important;right:-70px!important}
+html body .mjs-qcard > div:first-child, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child{gap:6px!important;margin:0 0 6px!important;flex-wrap:wrap!important}
+html body .mjs-qcard > div:first-child > div:first-child, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child > div:first-child{gap:6px!important;flex-wrap:wrap!important}
+html body .mjs-qcard > div:first-child > div:first-child > span, html body #view-exam #examQuestionsContainer > .mjs-qcard > div:first-child > div:first-child > span{padding:2px 10px!important;font-size:12px!important;line-height:1.4!important;max-width:100%!important}
+html body .mjs-qcard h3, html body #view-exam #examQuestionsContainer > .mjs-qcard h3{padding:8px 11px!important;margin:0 0 6px!important;font-size:14px!important;line-height:1.5!important;border-radius:12px!important}
+html body .mjs-qcard .grid, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid{gap:5px!important}
+html body .mjs-qcard .grid > button, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button{padding:6px 8px!important;border-radius:11px!important;gap:8px!important}
+html body .mjs-qcard .grid > button > span:first-child, html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button > span:first-child{width:30px!important;height:30px!important;border-radius:9px!important;font-size:14px!important}
+html body .mjs-qcard .grid > button > span:not(:first-child), html body #view-exam #examQuestionsContainer > .mjs-qcard .grid > button > span:not(:first-child){font-size:14px!important;line-height:1.35!important}
+html body .mjs-qcard .mjs-qa-btn, html body #view-exam #examQuestionsContainer > .mjs-qcard .mjs-qa-btn{width:34px!important;height:30px!important;padding:0!important;border-radius:9px!important;font-size:12px!important}
+html body .mjs-qcard .mjs-qa-bar, html body #view-exam #examQuestionsContainer > .mjs-qcard .mjs-qa-bar{margin-top:6px!important}
+html body .mjs-qcard .mjs-qa-bar > *, html body #view-exam #examQuestionsContainer > .mjs-qcard .mjs-qa-bar > *{margin:0!important}
+</style>
+<style id="mjs-q-unified-gap">html body #examQuestionsContainer,html body #featureContent article.bg-white{}</style>
+<script id="mjs-q-unified-js">
+(function(){
+  var THEMES=[
+    {k:['গণিত','Math'], c:['#f97316','#9a3412']},
+    {k:['ইংরেজি','English'], c:['#ec4899','#831843']},
+    {k:['বাংলা','Bangla'], c:['#14b8a6','#134e4a']},
+    {k:['বিজ্ঞান','Science'], c:['#8b5cf6','#4c1d95']}
+  ];
+  var DEF=['#0ea5e9','#1e3a8a'];
+  function themeFor(subj){
+    for (var i=0;i<THEMES.length;i++){
+      for (var j=0;j<THEMES[i].k.length;j++){
+        if (subj.indexOf(THEMES[i].k[j])>-1) return THEMES[i].c;
+      }
+    }
+    return DEF;
+  }
+  function targets(){
+    var out=[];
+    document.querySelectorAll('#practiceQuestionsList > [data-qid]').forEach(function(c){out.push(c);});
+    document.querySelectorAll('#examQuestionsContainer > div').forEach(function(c){out.push(c);});
+    document.querySelectorAll('#featureContent article.bg-white').forEach(function(c){out.push(c);});
+    return out;
+  }
+  var queued=false;
+  function decorate(){
+    queued=false;
+    var subj=(typeof appState!=='undefined' && appState.selectedSubject) ? String(appState.selectedSubject) : '';
+    var t=themeFor(subj);
+    var cards=targets();
+    for (var i=0;i<cards.length;i++){
+      cards[i].classList.add('mjs-qcard');
+      cards[i].style.setProperty('--pc1',t[0]);
+      cards[i].style.setProperty('--pc2',t[1]);
+    }
+  }
+  new MutationObserver(function(){
+    if(!queued){ queued=true; requestAnimationFrame(decorate); }
+  }).observe(document.body,{childList:true,subtree:true});
+  decorate();
+})();
+</script>
+<style id="mjs-q-gap">
+html body #view-exam #examQuestionsContainer{gap:0!important;row-gap:0!important}
+html body #view-exam #examQuestionsContainer > div + div{margin-top:6px!important}
+html body #featureContent .space-y-4 > .mjs-qcard + .mjs-qcard{margin-top:6px!important}
+html body #featureContent .space-y-4 > .mjs-qcard{margin-bottom:0!important}
+</style>
+<style id="mjs-prep-wrap">
+html body #featureContent label{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+html body #featureContent label span,html body #featureContent label div{min-width:0!important;overflow-wrap:anywhere!important;word-break:break-word!important;white-space:normal!important}
+</style>
+<script id="mjs-prep-decode-js">
+(function(){
+  var PREFIX='__JOB_GROUP__';
+  function fix(){
+    var root=document.getElementById('featureContent');
+    if(!root) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+    var list=[],n;
+    while((n=w.nextNode())){
+      if(n.nodeValue && n.nodeValue.indexOf(PREFIX)>-1) list.push(n);
+    }
+    list.forEach(function(t){
+      var v=t.nodeValue.split(PREFIX).join('');
+      try{ v=decodeURIComponent(v); }
+      catch(e){
+        v=v.replace(/(%[0-9A-Fa-f]{2})+/g,function(m){ try{return decodeURIComponent(m);}catch(er){return m;} });
+      }
+      t.nodeValue=v.trim();
+    });
+  }
+  var queued=false;
+  new MutationObserver(function(){
+    if(!queued){ queued=true; requestAnimationFrame(function(){ queued=false; fix(); }); }
+  }).observe(document.body,{childList:true,subtree:true});
+  fix();
+})();
+</script>
 </body></html>
 
 <style>
@@ -6525,7 +6721,7 @@ body.mjs-profile-popup-open:after{content:"";position:fixed;inset:0;z-index:1190
   window.launchManualFireworks=launchManualFireworks;
   window.renderPracticeTopic=function(){return originalRenderPracticeTopic();const subj=appState.selectedSubject,topic=appState.selectedTopic,qs=deckQuestions();if(deckTopicKey!==deckKey()){deckTopicKey=deckKey();deckIndex=0;deckBusy=false}document.getElementById('practiceSubjectBadge').textContent=subj;document.getElementById('practiceTopicTitle').textContent=subj==='Job Solution'?mjsDisplayTopicName(topic,qs):topic;updatePracticeDashboard();const host=document.getElementById('practiceQuestionsList');if(!qs.length){host.innerHTML='<div class="p-6 text-center">কোনো প্রশ্ন পাওয়া যায়নি।</div>';return}if(deckIndex>=qs.length){showDeckResult();return}host.className='mjs-manual-deck';host.innerHTML=`<div class="mjs-manual-stage" id="mjsManualStage">${cardHtml(qs[deckIndex],deckIndex,'active')}${deckIndex+1<qs.length?cardHtml(qs[deckIndex+1],deckIndex+1,'next'):''}</div><div class="mjs-manual-swipe-hint">উত্তর দেওয়ার পর ডান দিক থেকে বাম দিকে সোয়াইপ করে পরের প্রশ্নে যান <span aria-hidden="true">←</span></div>`;const stage=document.getElementById('mjsManualStage');let sx=0,sy=0;stage.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dx<-55&&Math.abs(dx)>Math.abs(dy))advanceManualDeck()},{passive:true});stage.addEventListener('mousedown',e=>{sx=e.clientX;sy=e.clientY});stage.addEventListener('mouseup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(dx<-65&&Math.abs(dx)>Math.abs(dy))advanceManualDeck()});};
   window.advanceManualDeck=function(){if(deckBusy)return;const qs=deckQuestions();if(deckIndex>=qs.length)return;const q=qs[deckIndex],key=`${appState.selectedSubject}::${appState.selectedTopic}::${q.id}`;if(appState.practiceAnswers[key]===undefined){showToast('আগে এই প্রশ্নের উত্তর দিন, তারপর সোয়াইপ করুন।','warning');return}if(deckIndex>=qs.length-1){deckBusy=true;setTimeout(showDeckResult,2000);return}deckBusy=true;const active=document.querySelector('.mjs-manual-card.is-active'),next=document.querySelector('.mjs-manual-card.is-next');if(active)active.classList.add('is-exit');if(next){next.classList.remove('is-next');next.classList.add('is-promote')}setTimeout(()=>{deckIndex++;deckBusy=false;window.renderPracticeTopic()},450)};
-  window.handlePracticeOptionClick=function(questionId,optionIndex){if(appState.practiceMode!=='quiz')return;const key=`${appState.selectedSubject}::${appState.selectedTopic}::${questionId}`;if(appState.practiceAnswers[key]!==undefined)return;appState.practiceAnswers[key]=optionIndex;saveJson('mjs_practice_answers_v1',appState.practiceAnswers);updatePracticeDashboard();window.renderPracticeTopic();const qs=deckQuestions();if(deckIndex===qs.length-1){deckBusy=true;if(deckResultTimer)clearTimeout(deckResultTimer);deckResultTimer=setTimeout(()=>{deckBusy=false;showDeckResult()},2000)}};
+  window.handlePracticeOptionClick=function(questionId,optionIndex){if(appState.practiceMode!=='quiz')return;const key=`${appState.selectedSubject}::${appState.selectedTopic}::${questionId}`;if(appState.practiceAnswers[key]!==undefined)return;appState.practiceAnswers[key]=optionIndex;saveJson('mjs_practice_answers_v1',appState.practiceAnswers);updatePracticeDashboard();refreshPracticeCard(questionId);const qs=deckQuestions();if(deckIndex===qs.length-1){deckBusy=true;if(deckResultTimer)clearTimeout(deckResultTimer);deckResultTimer=setTimeout(()=>{deckBusy=false;showDeckResult()},2000)}};
   const originalResetTopicPractice=window.resetTopicPractice;window.resetTopicPractice=function(){if(deckResultTimer)clearTimeout(deckResultTimer);deckIndex=0;deckBusy=false;deckTopicKey=deckKey();originalResetTopicPractice()};
 })();
 
