@@ -6944,7 +6944,7 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
   function loginStatusLine(){
     var s=qzSession();
     var txt;
-    if(!s || !s.user) txt='এই ব্রাউজারে কোনো লগইন নেই';
+    if(!s || !s.user) txt='General user';
     else if(isAdminUser()) txt='Admin হিসেবে লগইন আছে';
     else txt='অন্য অ্যাকাউন্টে লগইন আছে, Admin নয়';
     return '<p class="text-xs text-slate-500 mb-3">'+esc(txt)+'</p>';
@@ -6983,7 +6983,7 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
   }
 
   window.mjsOpenQuiz=function(){
-    openFeature('Quiz','বিষয়, টপিক ও কুইজ');
+    openFeature();
     mode={view:'subjects', s:null, t:null, form:null};
     window.scrollTo(0,0);
     enter();
