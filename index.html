@@ -6870,12 +6870,21 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
   function closeKb(){ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
 
   // Everyone can read the tree (public read); only the admin can write it (RLS on the server).
+  var loadError='';
   async function loadTree(){
-    var r=await fetch(MJS_SB_URL+'/rest/v1/quiz_tree?id=eq.1&select=data',{headers:{apikey:MJS_SB_KEY}});
-    if(!r.ok) return null;
-    var rows=await r.json();
-    tree=(rows[0] && Array.isArray(rows[0].data)) ? rows[0].data : [];
-    return true;
+    loadError='';
+    var ctrl=new AbortController(), timer=setTimeout(function(){ ctrl.abort(); }, 12000);
+    try {
+      var r=await fetch(MJS_SB_URL+'/rest/v1/quiz_tree?id=eq.1&select=data',{headers:{apikey:MJS_SB_KEY,Accept:'application/json'},signal:ctrl.signal});
+      if(!r.ok){ loadError='সার্ভার উত্তর দিয়েছে তবে তালিকা দিতে পারেনি (কোড: '+r.status+')।'; return false; }
+      var rows=await r.json();
+      if(!Array.isArray(rows) || !rows.length){ loadError='quiz_tree টেবিলে কোনো সারি পাওয়া যায়নি।'; return false; }
+      tree=Array.isArray(rows[0].data) ? rows[0].data : [];
+      return true;
+    } catch(e) {
+      loadError = (e && e.name==='AbortError') ? 'সময় শেষ হয়ে গেছে, নেটওয়ার্ক ধীর বা বন্ধ।' : 'নেটওয়ার্ক সমস্যা: '+(e && e.message ? e.message : 'অজানা');
+      return false;
+    } finally { clearTimeout(timer); }
   }
   async function saveTree(){
     try {
@@ -6887,9 +6896,13 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
 
   async function enter(){
     loading=true; render();
-    var ok=await loadTree();
+    var ok=false;
+    try { ok=await loadTree(); } catch(e) { loadError='অপ্রত্যাশিত সমস্যা: '+(e&&e.message?e.message:''); }
     loading=false;
-    if(ok===null){ box().innerHTML='<p class="text-rose-700">Quiz তালিকা লোড করা যায়নি। পরে আবার চেষ্টা করুন।</p>'; return; }
+    if(!ok){
+      box().innerHTML='<div class="qform"><p class="text-rose-700 font-semibold">Quiz তালিকা লোড করা যায়নি।</p><p class="text-sm text-slate-600">'+esc(loadError)+'</p><div class="qbtns"><button class="qsave" onclick="mjsOpenQuiz()">আবার চেষ্টা করুন</button></div></div>';
+      return;
+    }
     if(isAdminUser() && tree.length===0){
       try {
         var local=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]');
@@ -6912,8 +6925,16 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
       '<div class="qbtns"><button class="qsave" onclick="mjsQuizSave()">সেভ</button><button class="mjs-secondary" onclick="mjsQuizCancel()">বাতিল</button></div></div>';
   }
 
+  function loginStatusLine(){
+    var s=null; try { s=getSession(); } catch(e) {}
+    var txt;
+    if(!s || !s.user) txt='লগইন নেই (Admin লগইন করা নেই)';
+    else if(isAdminUser()) txt='Admin হিসেবে লগইন আছে';
+    else txt='অন্য অ্যাকাউন্টে লগইন আছে, Admin নয়';
+    return '<p class="text-xs text-slate-500 mb-3">'+esc(txt)+'</p>';
+  }
   function viewSubjects(a){
-    var h='';
+    var h=loginStatusLine();
     if(a && mode.form && mode.form.kind==='subject') h+=formHtml('বিষয়ের নাম লিখুন', false);
     h+='<div class="mjs-home-grid">'+tree.map(function(s,i){
       return cardWrap('folder', s.subject, 'mjsQuizSubject('+i+')', a?'mjsQuizDelSubject('+i+')':null);
