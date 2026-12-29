@@ -6859,6 +6859,8 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
 </style>
 <script>
 (function(){
+  var QZ_SB_URL='https://ysaisfmororixvksggnq.supabase.co';
+  var QZ_SB_KEY='sb_publishable_9NStbLbISpddFpRzCS3KoA_b9YlOsAY';
   var LOCAL_KEY='mjs_quiz_tree_v1';
   var tree=[], loading=false;
   var mode={view:'subjects', s:null, t:null, form:null};
@@ -6875,7 +6877,7 @@ body:has(#view-feature:not(.hidden)) main{flex:0 0 auto!important;min-height:0!i
     loadError='';
     var ctrl=new AbortController(), timer=setTimeout(function(){ ctrl.abort(); }, 12000);
     try {
-      var r=await fetch(MJS_SB_URL+'/rest/v1/quiz_tree?id=eq.1&select=data',{headers:{apikey:MJS_SB_KEY,Accept:'application/json'},signal:ctrl.signal});
+      var r=await fetch(QZ_SB_URL+'/rest/v1/quiz_tree?id=eq.1&select=data',{headers:{apikey:QZ_SB_KEY,Accept:'application/json'},signal:ctrl.signal});
       if(!r.ok){ loadError='সার্ভার উত্তর দিয়েছে তবে তালিকা দিতে পারেনি (কোড: '+r.status+')।'; return false; }
       var rows=await r.json();
       if(!Array.isArray(rows) || !rows.length){ loadError='quiz_tree টেবিলে কোনো সারি পাওয়া যায়নি।'; return false; }
